@@ -377,12 +377,12 @@ export default function Registreer() {
                 onChange={handleSelectChange}
               >
                 <option value="Wedstrijdlid">
-                  Wedstrijdlid (€54,75 per kwartaal)
+                  Wedstrijdlid (€56,00 per kwartaal)
                 </option>
                 <option value="Recreantlid">
-                  Recreantlid (€48,00 per kwartaal)
+                  Recreantlid (€49,00 per kwartaal)
                 </option>
-                <option value="Gastlid">Gastlid (€45,00 per kwartaal)</option>
+                <option value="Gastlid">Gastlid (€46,00 per kwartaal)</option>
               </select>
             </div>
             <div className="checkbox">
