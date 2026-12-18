@@ -143,6 +143,36 @@
             "datum": "2026-02-10",
             "aantal": 1,
             "reden": "6 hype"
+        },
+         {
+            "naam": "Kyllian",
+            "datum": "2026-11-12",
+            "aantal": 1,
+            "reden": "Vo op ander getal"
+        },
+        {
+            "naam": "Tijmen",
+            "datum": "2026-11-12",
+            "aantal": 2,
+            "reden": "6 7 hype"
+        },
+        {
+            "naam": "Xylander",
+            "datum": "2026-12-18",
+            "aantal": 2,
+            "reden": "Te laat komen"
+        },
+        {
+            "naam": "Mei Chang",
+            "datum": "2026-12-18",
+            "aantal": 1,
+            "reden": "Vo voor Dies"
+        },
+        {
+            "naam": "Katharina",
+            "datum": "2026-12-18",
+            "aantal": 1,
+            "reden": "Geen turfjes hebben"
         }
     ]
 }
