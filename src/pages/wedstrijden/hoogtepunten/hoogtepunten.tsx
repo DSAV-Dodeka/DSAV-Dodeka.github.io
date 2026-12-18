@@ -1,3 +1,4 @@
+import { useState } from "react";
 import PageTitle from "../../../components/PageTitle";
 import Wedstrijd from "./components/Wedstrijd.tsx";
 import "./Hoogtepunten.scss";
@@ -16,13 +17,25 @@ interface HoogtepuntItem {
   prestaties: string[];
 }
 
+const STAP = 5;
+
 const Hoogtepunten = () => {
+    const [aantal, setAantal] = useState(STAP);
+    const alles = Wedstrijden.wedstrijden as HoogtepuntItem[];
+
     return (
         <>
             <PageTitle title="Hoogtepunten"/>
-            {Wedstrijden.wedstrijden.map((item: HoogtepuntItem) => {
+            {alles.slice(0, aantal).map((item) => {
                 return <Wedstrijd key={item.wedstrijd} naam={item.wedstrijd} foto={item.foto} prijzen={item.prijzen} prestaties={item.prestaties}/>
             })}
+            {aantal < alles.length && (
+                <div className="hoogtepunten_laad_meer_container">
+                    <button className="hoogtepunten_laad_meer" onClick={() => setAantal(aantal + STAP)}>
+                        LAAD MEER
+                    </button>
+                </div>
+            )}
         </>
     )
 }
