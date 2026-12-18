@@ -58,41 +58,49 @@ function getMedaille(prijzen: Prijs[], plek: number): string {
   return resultaat.length ? resultaat.join(", ") : "-";
 }
 
+const MEDAILLES = [
+  { plek: 1, src: goud, alt: "Goud" },
+  { plek: 2, src: zilver, alt: "Zilver" },
+  { plek: 3, src: brons, alt: "Brons" },
+];
+
 function Wedstrijd(props: WedstrijdProps) {
   return (
     <div className="wedstrijd_hoogtepunten">
-      <div className="hoogtepunten_wedstrijd">{props.naam}</div>
-      <img
-        className="hoogtepunten_foto"
-        src={getHashedImageUrl("/wedstrijden/" + props.foto)}
-      />
+      {/* Titel en foto delen één clip-path, zodat de schuine rand één doorlopende lijn is. */}
+      <div className="hoogtepunten_links">
+        <div className="hoogtepunten_wedstrijd">{props.naam}</div>
+        <div className="hoogtepunten_foto_container">
+          <img
+            className="hoogtepunten_foto"
+            src={getHashedImageUrl("/wedstrijden/" + props.foto)}
+            alt={props.naam}
+          />
+        </div>
+      </div>
 
-      <div className="hoogtepunten_prijzen">
-        <div className="hoogtepunten_titel_container">
-          <p className="hoogtepunten_titel">Prijzen</p>
+      <section className="hoogtepunten_prijzen">
+        <h3 className="hoogtepunten_titel">Prijzen</h3>
+        <div className="hoogtepunten_rijen">
+          {MEDAILLES.map((m) => (
+            <div className="hoogtepunten_rij" key={m.plek}>
+              <img className="hoogtepunten_medaille" src={m.src} alt={m.alt} />
+              <p className="hoogtepunten_text">{getMedaille(props.prijzen, m.plek)}</p>
+            </div>
+          ))}
         </div>
-        <div className="hoogtepunten_medaille_container">
-          <img className="hoogtepunten_medaille" src={goud} alt="" />
-          <img className="hoogtepunten_medaille" src={zilver} alt="" />
-          <img className="hoogtepunten_medaille" src={brons} alt="" />
+      </section>
+
+      <section className="hoogtepunten_prestaties">
+        <h3 className="hoogtepunten_titel">Bijzondere prestaties</h3>
+        <div className="hoogtepunten_rijen">
+          {props.prestaties
+            .filter((p) => p.trim() !== "")
+            .map((prestatie) => (
+              <p className="hoogtepunten_text" key={prestatie}>{prestatie}</p>
+            ))}
         </div>
-        <div className="hoogtepunten_text_container">
-          <p className="hoogtepunten_text">{getMedaille(props.prijzen, 1)}</p>
-          <p className="hoogtepunten_text">{getMedaille(props.prijzen, 2)}</p>
-          <p className="hoogtepunten_text">{getMedaille(props.prijzen, 3)}</p>
-        </div>
-      </div>
-      <div className="hoogtepunten_divider"></div>
-      <div className="hoogtepunten_prestaties">
-        <div className="hoogtepunten_titel_container">
-          <p className="hoogtepunten_titel">Bijzondere prestaties</p>
-        </div>
-        <div className="hoogtepunten_prestaties_container">
-          <p className="hoogtepunten_text_prestatie">{props.prestaties[0]}</p>
-          <p className="hoogtepunten_text_prestatie">{props.prestaties[1]}</p>
-          <p className="hoogtepunten_text_prestatie">{props.prestaties[2]}</p>
-        </div>
-      </div>
+      </section>
     </div>
   );
 }
