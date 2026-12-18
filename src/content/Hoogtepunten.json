@@ -1,8 +1,55 @@
 {
     "wedstrijden": [
         {
+            "wedstrijd": "NSK Weg 2026",
+            "foto": "nsk_weg_2026.webp",
+            "prijzen": [
+                {
+                    "naam": "Piotr Trzebinski",
+                    "plaats": 2,
+                    "afstand": "5 kilometer"
+                },
+                {
+                    "naam": "Jules Dupont",
+                    "plaats": 3,
+                    "afstand": "10 kilometer"
+                },
+                {
+                    "naam": "Alice Senesi",
+                    "plaats": 1,
+                    "afstand": "10 kilometer"
+                },
+                {
+                    "naam": "Jorrit Heddema",
+                    "plaats": 2,
+                    "afstand": "10 kilometer"
+                }
+            ],
+            "prestaties": [
+                "Het regende persoonlijke records (het parcours was te kort)",
+                "We haalden 12 punten voor het Zeus bokaal.",
+                "Ook dit jaar liep Kyllian weer beide afstanden"
+            ]
+        },
+        {
+            "wedstrijd": "NSK Teams 2026",
+            "foto": "nsk_teams_2026.webp",
+            "prijzen": [
+                {
+                    "naam": "Team Dodeka",
+                    "plaats": 1,
+                    "afstand": "Vrouwen"
+                }
+            ],
+            "prestaties": [
+                "Bij de vrouwen wonnen we zo onverwachts, dat niemand de presentator hoorde",
+                "Er streden in totaal 12 vrouwen en 2x12 mannen voor Dodeka",
+                "Julia behaalde met 29 punten bijna het maximaal haalbare puntenaantal (30)"
+            ]
+        },
+        {
             "wedstrijd": "NSK Baan 2026",
-            "foto": "nsk_baan_2026.jpg",
+            "foto": "nsk_baan_2026.webp",
             "prijzen": [
                 {
                     "naam": "Tijmen Hoedjes",
