@@ -5,34 +5,44 @@
             "info": "De .ComCom is de commissie die deze website in de afgelopen jaren heeft gemaakt en nog steeds onderhoudt. Zonder ons was deze website er nooit geweest en hadden alle andere commissies hier niet eens kunnen staan. Wij blijven bezig met de website uitbreiden, en nu het inlogsysteem werkend is gaan we dit jaar aan de slag met het maken van een inschrijfsysteem voor alle trainingen, borrels en activiteiten. Verder houden we jullie op de hoogte van alle nieuwtjes en wedstrijden die we organiseren. Mocht je een foutje vinden of een leuk idee hebben, spreek dan een van de commissieleden aan of stuur een mailtje naar content.comcom@dsavdodeka.nl.",
 		    "leden": [
                 {
-                    "naam": "Tijmen",
-                    "functie": "Voorzitter",
-                    "foto": "tijmen"
-                },
-                {
-                    "naam": "Jefry",
-                    "functie": "Senior Backend Developer",
-                    "foto": "jefry"
-                },
-                {
                     "naam": "Mei Chang",
-                    "functie": "Junior Backend Developer",
+                    "functie": "Voorzitter",
                     "foto": "meichang"
                 },
                 {
+                    "naam": "Jefry",
+                    "functie": "AI Engineer",
+                    "foto": "jefry"
+                },
+                {
+                    "naam": "Katharina",
+                    "functie": "Senior Backend Developer",
+                    "foto": "placeholder"
+                },
+                {
+                    "naam": "Tijmen",
+                    "functie": "Senior Frontend Developer",
+                    "foto": "tijmen"
+                },
+                {
                     "naam": "Anne-Wil",
-                    "functie": "Junior Frontend Developer",
+                    "functie": "Medior Frontend Developer",
                     "foto": "annewil"
                 },
                 {
                     "naam": "Ymme",
-                    "functie": "Junior Frontend Developer",
+                    "functie": "Senior Frontend Developer",
                     "foto": "ymme"
                 },
                 {
                     "naam": "Xylander",
-                    "functie": "QomQommer",
+                    "functie": "Junior Frontend Developer",
                     "foto": "xylander"
+                },
+                {
+                    "naam": "Kyllian",
+                    "functie": "QomQommer",
+                    "foto": "placeholder"
                 }
             ],
             "fotos": "comcom"
@@ -42,34 +52,34 @@
             "info": "De BarCo is de belangrijkste commissie binnen Dodeka. Binnen deze vereniging zorgen wij ervoor dat onze atleten niet te sportief worden zodat de sfeer een beetje gemoedelijk blijft. Elke woensdag kun je bij ons terecht voor een koud drankje en een warm bord eten. Daarnaast fiksen wij om de zoveel tijd een gezellige themaborrel en sporen iedereen aan om nieuwe mensen te leren kennen! Als BarCo lid kun je elk dom idee wel uitwerken tot een leuke borrel en kun je op een eenvoudige manier mensen leren kennen binnen de vereniging. 12 dikke kusjes van de BarCo",
 		    "leden": [
                 {
-                    "naam": "Vera",
+                    "naam": "Jacco",
                     "functie": "Voorzitter",
-                    "foto": "Vera"
+                    "foto": "placeholder"
                 },
                 {
-                    "naam": "Melisa",
+                    "naam": "Roy",
                     "functie": "Secretaris",
-                    "foto": "Melisa"
+                    "foto": "placeholder"
                 },
                 {
-                    "naam": "Jan",
+                    "naam": "Bas",
                     "functie": "Penningmeester",
-                    "foto": "Jan"
+                    "foto": "placeholder"
                 },
                 {
-                    "naam": "Sanne",
+                    "naam": "Youri",
                     "functie": "Commissaris Eten",
-                    "foto": "Sanne"
+                    "foto": "placeholder"
                 },
                 {
-                    "naam": "Itse",
+                    "naam": "Dusan",
                     "functie": "Commissaris Promo",
-                    "foto": "Itse"
+                    "foto": "placeholder"
                 },
                 {
-                    "naam": "Xylander",
+                    "naam": "Tim P",
                     "functie": "QQ",
-                    "foto": "Xylander"
+                    "foto": "placeholder"
                 }
             ],
             "fotos": "barco"
@@ -79,34 +89,29 @@
             "info": "Als BatCie organiseren wij de epische batavierenrace voor het mega gezellige Dodeka team. De bata vindt plaats op 23-25 april 2027 in het oosten van het land (rond Nijmegen en Enschede). In dit prachtige weekend kan je hardlopen en feesten combineren wat supergaaf is. Met een team van 25 personen ren je in estafettevorm een afstand van in totaal 175 kilometer. Ons team draait om prestatie maar nog meer om gezelligheid. Omdat je met zijn allen in tentjes slaapt is het erg knus en ontmoet je mensen uit het hele land. Kortom, een topweekend dus! Voor bereikbaarheid zijn wij aanspreekbaar op trainingen en bereikbaar per fax op 121212.",
             "leden": [
                 {
-                    "naam": "Luc",
+                    "naam": "Owyn",
                     "functie": "Voorzitter",
-                    "foto": "Luc"
+                    "foto": "placeholder"
                 },
                 {
-                    "naam": "Mark",
+                    "naam": "Candela",
                     "functie": "Secretaris",
-                    "foto": "Mark"
+                    "foto": "placeholder"
                 },
                 {
-                    "naam": "Roy",
+                    "naam": "Sander",
                     "functie": "Penningmeester",
-                    "foto": "Roy"
+                    "foto": "placeholder"
                 },
                 {
-                    "naam": "Stan",
+                    "naam": "Lars",
                     "functie": "Commissaris Logistiek",
-                    "foto": "Stan"
+                    "foto": "placeholder"
                 },
                 {
-                    "naam": "Annejet",
-                    "functie": "Commissaris Promo",
-                    "foto": "Annejet"
-                },
-                {
-                    "naam": "Lou",
+                    "naam": "Kyllian",
                     "functie": "QQ",
-                    "foto": "Lou"
+                    "foto": "placeholder"
                 }
             ],
             "fotos": "batcie"
@@ -116,39 +121,34 @@
             "info": "De diescommissie zorgt ervoor dat de achtste verjaardag van Dodeka er één gaat worden om nooit te vergeten. Wij voelen ons vereerd dat we tijdens de diesweek Arnold mogen helpen niet alleen een aardvarken te zijn maar ook een feestvarken! ",
             "leden": [
                 {
-                    "naam": "Sacha",
+                    "naam": "Mei Chang",
                     "functie": "Voorzitter",
-                    "foto": "Sacha"
+                    "foto": "placeholder"
                 },
                 {
-                    "naam": "Annemijn",
+                    "naam": "Nadine",
                     "functie": "Secretaris",
-                    "foto": "Annemijn"
+                    "foto": "placeholder"
                 },
                 {
-                    "naam": "Melle",
+                    "naam": "Jasmijn",
                     "functie": "Penningmeester",
-                    "foto": "Melle"
+                    "foto": "placeholder"
+                },
+                {
+                    "naam": "Joni",
+                    "functie": "Commissaris Logistiek",
+                    "foto": "placeholder"
+                },
+                {
+                    "naam": "Mare",
+                    "functie": "Commissaris Promo",
+                    "foto": "placeholder"
                 },
                 {
                     "naam": "Kyllian",
-                    "functie": "Commissaris Logie",
-                    "foto": "Kyllian"
-                },
-                {
-                    "naam": "Dagmar",
-                    "functie": "Commissaris Stiek",
-                    "foto": "Dagmar"
-                },
-                {
-                    "naam": "Line",
-                    "functie": "Commissaris Promo",
-                    "foto": "Line"
-                },
-                {
-                    "naam": "Merel",
                     "functie": "QQ",
-                    "foto": "Merel"
+                    "foto": "placeholder"
                 }
             ],
             "fotos": "dies"
@@ -158,37 +158,32 @@
             "info": "Onze commissie zorgt ervoor dat alle mooie dingen die bij de vereniging gebeuren zo goed mogelijk vastgelegd worden doormiddel van foto's en video's. Ook zijn wij verantwoordelijk voor de promotie van Dodeka. Dit doen we onder andere met posters, stickers en foto's op diverse social media, dus volg ons vooral en misschien zie je jezelf nog eens terug op het instagram account!",
 		    "leden": [
                 {
-                    "naam": "Jasmijn",
+                    "naam": "Itse",
                     "functie": "Voorzitter",
                     "foto": "placeholder"
                 },
                 {
-                    "naam": "Sander",
+                    "naam": "Fridde",
                     "functie": "Secretaris",
                     "foto": "placeholder"
                 },
                 {
-                    "naam": "Owyn",
-                    "functie": "Commissaris Beer",
+                    "naam": "Sanne",
+                    "functie": "Commissaris Beeld",
                     "foto": "placeholder"
                 },
                 {
-                    "naam": "Christiaan",
-                    "functie": "Commissaris Bil",
+                    "naam": "Egill",
+                    "functie": "Commissaris Beheer",
                     "foto": "placeholder"
                 },
 		        {
-                    "naam": "Anne D",
-                    "functie": "Commissaris Vies",
+                    "naam": "Ruben",
+                    "functie": "Commissaris Content",
                     "foto": "placeholder"
                 },
                 {
-                    "naam": "Ilse",
-                    "functie": "Commissaris Kont",
-                    "foto": "placeholder"
-                },
-                {
-                    "naam": "Anne H",
+                    "naam": "Ivar",
                     "functie": "QQ",
                     "foto": "placeholder"
                 }
@@ -298,45 +293,40 @@
                 {
                     "naam": "Aron",
                     "functie": "Voorzitter",
-                    "foto": "aron"
-                },
-                {
-                    "naam": "Sanne",
-                    "functie": "Secretaris",
                     "foto": "placeholder"
                 },
                 {
-                    "naam": "Kyllian",
-                    "functie": "Commissaris Inhoud",
-                    "foto": "kyllian"
+                    "naam": "Anne",
+                    "functie": "Secretaris/penning",
+                    "foto": "placeholder"
                 },
                 {
-                    "naam": "Stefan",
+                    "naam": "Annemijn",
+                    "functie": "Commissaris Inhoud",
+                    "foto": "placeholder"
+                },
+                {
+                    "naam": "Line",
                     "functie": "Commissaris Flexibel",
                     "foto": "placeholder"
                 },
                 {
-                    "naam": "Eefje",
+                    "naam": "Joris",
                     "functie": "Commissaris Vormgeving",
                     "foto": "placeholder"
                 },
                 {
-                    "naam": "Hannah",
+                    "naam": "Vincent",
                     "functie": "Commissaris Vormgeving",
                     "foto": "placeholder"
                 },
                 {
-                    "naam": "Rens",
+                    "naam": "Nienke",
                     "functie": "Commissaris Vormgeving",
                     "foto": "placeholder"
                 },
                 {
-                    "naam": "Roman",
-                    "functie": "Commissaris Vormgeving",
-                    "foto": "placeholder"
-                },
-                {
-                    "naam": "Merel",
+                    "naam": "Wyna",
                     "functie": "QQ",
                     "foto": "placeholder"
                 }
@@ -348,34 +338,34 @@
             "info": "Yoooo! Wij zijn de SAX! Wij zullen dit jaar fantastische SAXiviteiten organiseren voor de leukste Dodekaëders. Met de SAX verzinnen we SAXiviteiten, plannen we ze in en dan is er natuurlijk nog de uitvoering van de plannen op de dag zelf. Jaarlijks worden er veel verschillende SAXiviteiten georganiseerd bijvoorbeeld een Sintenkerstennieuw diner, huizenrace en verschillende soorten uitjes. Bij het Sinterkerstennieuw diner, de eerste SAXiviteit die wij zullen organiseren, zal iedereen zijn kookkunsten kunnen laten zien (en heel veel wijn kunnen drinken). Elke borrel wordt een Saxbax getrokken, waarbij je ons ook zal herkennen (of doe gezellig mee): “SAX SAX SAX TREKT EEN BAX!” Bij de SAX komt enthousiasme en creativiteit samen in het organiseren van de SAXiviteiten en is het altijd gezellig!",
 		    "leden": [
                 {
-                    "naam": "Ivar",
+                    "naam": "Hannah",
                     "functie": "Voorzitter",
-                    "foto": "Ivar"
+                    "foto": "placeholder"
                 },
                 {
-                    "naam": "Bea",
+                    "naam": "Youri",
                     "functie": "Secretaris",
-                    "foto": "Bea"
+                    "foto": "placeholder"
                 },
                 {
-                    "naam": "Jasmijn",
+                    "naam": "Roman",
                     "functie": "Penningmeester",
-                    "foto": "Jasmijn"
+                    "foto": "placeholder"
                 },
                 {
-                    "naam": "Joris",
-                    "functie": "Commissaris Hertjes Jager",
-                    "foto": "Joris"
+                    "naam": "Eefje",
+                    "functie": "Commissaris Prominent",
+                    "foto": "placeholder"
                 },
                 {
-                    "naam": "Anthony",
-                    "functie": "Commissaris Dronken Oom",
-                    "foto": "Anthony"
+                    "naam": "Geert",
+                    "functie": "Commissaris Brainstorm",
+                    "foto": "placeholder"
                 },
                 {
-                    "naam": "Lou",
-                    "functie": "QQ",
-                    "foto": "Lou"
+                    "naam": "Chiem",
+                    "functie": "Qommissaris Qommissaris",
+                    "foto": "placeholder"
                 }
             ],
             "fotos": "sax"
@@ -466,34 +456,39 @@
             "info": "Als SunRice organiseren wij de meest epische zomerreis voor Dodeka. Aangezien het zware studiejaar dan eindelijk afgelopen is, willen wij onze leden belonen met een heerlijke vakantie. Wij zorgen voor leuke activiteiten op de reis, een vette locatie en bovendien dat de reis soepel en stressvrij verloopt. Als trotse leden van Dodeka zijn we natuurlijke wel fan van sportieve trip, dus dat zal zeker niet ontbreken. Kortom, een perfecte reis dus! We zien jullie daar hè. Kusjes, de SunRice!",
 		    "leden": [
                 {
-                    "naam": "Chiem",
+                    "naam": "Ivar",
                     "functie": "Voorzitter",
-                    "foto": "Chiem"
+                    "foto": "placeholder"
                 },
                 {
-                    "naam": "Julius",
+                    "naam": "Joris",
+                    "functie": "Voorzitter",
+                    "foto": "placeholder"
+                },
+                {
+                    "naam": "Christiaan",
                     "functie": "Secretaris",
-                    "foto": "Julius"
+                    "foto": "placeholder"
                 },
                 {
-                    "naam": "Anna",
+                    "naam": "Aron",
                     "functie": "Penningmeester",
-                    "foto": "Anna"
+                    "foto": "placeholder"
                 },
                 {
-                    "naam": "Maaike",
+                    "naam": "Julia",
                     "functie": "Commissaris Activiteiten",
-                    "foto": "Maaike"
+                    "foto": "placeholder"
                 },
                 {
-                    "naam": "Eric",
+                    "naam": "Rob",
                     "functie": "Commissaris Logistiek",
-                    "foto": "Eric"
+                    "foto": "placeholder"
                 },
                 {
-                    "naam": "Sven",
+                    "naam": "Tim P",
                     "functie": "QQ",
-                    "foto": "Sven"
+                    "foto": "placeholder"
                 }
             ],
             "fotos": "sunrice"
