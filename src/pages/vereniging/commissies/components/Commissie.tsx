@@ -2,6 +2,7 @@ import { useState, useEffect } from "react";
 import Header from "../../../../components/Header";
 import "./Commissie.scss";
 import { getHashedImageUrl } from "../../../../functions/links";
+import { MailText } from "$components/MailLink";
 
 interface CommissieLid {
   naam: string;
@@ -67,7 +68,7 @@ function Commissie(props: CommissieProps) {
       />
       <div className="commissieInfo roundedLeft">
         <Header text={props.name} position="left" />
-        <p className="commissieStukje">{props.info}</p>
+        <p className="commissieStukje"><MailText text={props.info} /></p>
         <div className="commissieSlider" onClick={() => slideIn()}>
           <p className="commissieSliderMargin">Bekijk de leden</p>
           <svg
@@ -123,7 +124,7 @@ function Commissie(props: CommissieProps) {
     <div id={props.name} className="commissieContainer">
       <div className="commissieInfo roundedRight inverseMargin">
         <Header text={props.name} position="left" />
-        <p className="commissieStukje">{props.info}</p>
+        <p className="commissieStukje"><MailText text={props.info} /></p>
         <div className="commissieSlider" onClick={() => slideIn()}>
           <p className="commissieSliderMargin">Bekijk de leden</p>
           <svg

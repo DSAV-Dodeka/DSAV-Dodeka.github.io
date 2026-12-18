@@ -13,6 +13,7 @@ import type { RegistrationStatus } from "$functions/backend.ts";
 import { useRegistrationStatus } from "$functions/query.ts";
 import PageTitle from "$components/PageTitle.tsx";
 import "./signup.css";
+import MailLink from "$components/MailLink";
 
 // --- Phase types ---
 
@@ -332,7 +333,7 @@ export default function Signup() {
             <div className="signup-note">
               <strong>Geen code ontvangen?</strong> Neem contact op met het
               bestuur via{" "}
-              <a href="mailto:bestuur@dsavdodeka.nl">bestuur@dsavdodeka.nl</a>
+              <MailLink user="bestuur" />
             </div>
           </div>
         </div>
@@ -364,9 +365,7 @@ export default function Signup() {
               <p>
                 Deze registratielink is ongeldig of verlopen. Neem contact op
                 met het bestuur via{" "}
-                <a href="mailto:bestuur@dsavdodeka.nl">
-                  bestuur@dsavdodeka.nl
-                </a>
+                <MailLink user="bestuur" />
               </p>
             </div>
           </div>
@@ -411,7 +410,7 @@ export default function Signup() {
             </p>
             <div className="signup-note">
               Vragen? Neem contact op via{" "}
-              <a href="mailto:bestuur@dsavdodeka.nl">bestuur@dsavdodeka.nl</a>
+              <MailLink user="bestuur" />
             </div>
           </div>
         </div>
