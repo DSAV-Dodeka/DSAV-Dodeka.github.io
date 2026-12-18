@@ -105,6 +105,22 @@ These landed alongside OWee mode but are general fixes. Undoing them will break 
 - **`$nav_height`** in `src/variables.scss` — the nav bar's own height and anything pinning below it derive from this token.
 - **`Changelog.json` entries** — a historical record; they stay even after the feature is removed.
 
+## Email addresses: never write them out
+
+Spam bots scrape the prerendered HTML, the JS bundle and this public repo, so no
+complete email address may appear anywhere in `src/`.
+
+- In components use `<MailLink user="bestuur" />` (`src/components/MailLink.tsx`);
+  add `domain="gmail.com"` for external addresses and children for a custom label.
+  It renders `bestuur [at] dsavdodeka.nl` in the prerendered HTML and only becomes
+  a real `mailto:` link after hydration.
+- In content JSON `mail` fields hold only the part before the `@`
+  (`"mail": "biermijl"`); add `"mailDomein": "gmail.com"` for non-club domains.
+- In free text (e.g. `Commissies.json` `info`) write `[mail:redaxii]` or
+  `[mail:quico|gmail.com]`; render it with `<MailText text={...} />`.
+- Check after a build: `grep -rE "[a-z0-9._-]+@[a-z0-9-]+\.(nl|com)" build/client` should
+  only find unrelated matches (placeholders, library code).
+
 ## Overview
 
 This project implements a registration and login flow using:

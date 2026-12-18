@@ -17,6 +17,7 @@ import {
 } from "./register-logic.ts";
 import "./register.css";
 import PageTitle from "$components/PageTitle.tsx";
+import MailLink from "$components/MailLink";
 
 const registerReducer = (
   state: RegisterState,
@@ -127,7 +128,7 @@ export default function Registreer() {
 
   const somethingWrong = () => {
     setStatus(
-      "Er is iets misgegaan, controleer je gegevens, probeer het opnieuw. Werkt het nog steeds niet? Neem contact op met het bestuur via bestuur@dsavdodeka.nl of via onze sociale media accounts.",
+      "Er is iets misgegaan, controleer je gegevens, probeer het opnieuw. Werkt het nog steeds niet? Neem contact op met het bestuur via het e-mailadres onderaan de pagina of via onze sociale media accounts.",
     );
   };
 
@@ -201,7 +202,7 @@ export default function Registreer() {
             </p>
             <p className="register-confirmation-hint">
               Vragen? Neem contact op via{" "}
-              <a href="mailto:bestuur@dsavdodeka.nl">bestuur@dsavdodeka.nl</a>
+              <MailLink user="bestuur" />
             </p>
           </div>
         </div>
@@ -400,9 +401,7 @@ export default function Registreer() {
             </div>
             <p className="register-bank-hint">
               For non-dutch banks: please also send your BIC number to{" "}
-              <a href="mailto:bestuur@dsavdodeka.nl">
-                bestuur@dsavdodeka.nl
-              </a>
+              <MailLink user="bestuur" />
             </p>
             <input
               className={submitted}

@@ -5,6 +5,7 @@ import vcpLisa from "$images/vcp/vcp_lisa.webp";
 import vcpNiels from "$images/vcp/vcp_niels.webp";
 import vcpAnnejet from "$images/vcp/vcp_annejet.webp";
 import vcpRoy from "$images/vcp/vcp_roy.webp";
+import MailLink from "$components/MailLink";
 
 function Vertrouwenscontactpersoon() {
   return (
@@ -33,33 +34,25 @@ function Vertrouwenscontactpersoon() {
         <img className="vcp_img" src={vcpLisa} />
         <p className="vcp_naam">Lisa Meijndert</p>
         E-mail:{" "}
-        <a className="vcp_mail" href="mailto:vcplisa.dsavdodeka@gmail.com">
-          vcplisa.dsavdodeka@gmail.com
-        </a>
+        <MailLink user="vcplisa.dsavdodeka" domain="gmail.com" className="vcp_mail" />
       </div>
       <div className="vcp_persoon vcp_right">
         <img className="vcp_img" src={vcpNiels} />
         <p className="vcp_naam">Niels Verheugd</p>
         E-mail:{" "}
-        <a className="vcp_mail" href="mailto:vcpniels.dsavdodeka@gmail.com">
-          vcpniels.dsavdodeka@gmail.com
-        </a>
+        <MailLink user="vcpniels.dsavdodeka" domain="gmail.com" className="vcp_mail" />
       </div>
       <div className="vcp_persoon vcp_left">
         <img className="vcp_img" src={vcpAnnejet} />
         <p className="vcp_naam">Annejet van Dam</p>
         E-mail:{" "}
-        <a className="vcp_mail" href="mailto:vcpannejet.dsavdodeka@gmail.com">
-          vcpannejet.dsavdodeka@gmail.com
-        </a>
+        <MailLink user="vcpannejet.dsavdodeka" domain="gmail.com" className="vcp_mail" />
       </div>
       <div className="vcp_persoon vcp_right">
         <img className="vcp_img" src={vcpRoy} />
         <p className="vcp_naam">Roy Peters</p>
         E-mail:{" "}
-        <a className="vcp_mail" href="mailto:vcproy.dsavdodeka@gmail.com">
-          vcproy.dsavdodeka@gmail.com
-        </a>
+        <MailLink user="vcproy.dsavdodeka" domain="gmail.com" className="vcp_mail" />
       </div>
     </div>
   );

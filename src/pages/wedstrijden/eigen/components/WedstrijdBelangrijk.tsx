@@ -1,5 +1,6 @@
 import Maps from "./WedstrijdMaps";
 import "./WedstrijdBelangrijk.scss";
+import MailLink from "$components/MailLink";
 
 interface WedstrijdBelangrijkProps {
   wedstrijd: {
@@ -10,6 +11,7 @@ interface WedstrijdBelangrijkProps {
     postcode?: string;
     maps?: string;
     mail?: string;
+    mailDomein?: string;
     instagram?: string;
     bepalingen?: string;
   };
@@ -25,7 +27,7 @@ function WedstrijdBelangrijk(props: WedstrijdBelangrijkProps) {
             {props.wedstrijd.adres && <p className="belangrijke_info_text">Adres: {props.wedstrijd.adres}</p>}
             {props.wedstrijd.postcode && <p className="belangrijke_info_text">Postcode: {props.wedstrijd.postcode}</p>}
             {props.wedstrijd.maps && <Maps locatie={props.wedstrijd.maps}/>}
-            {("mail" in props.wedstrijd && props.wedstrijd.mail ? <a target="_blank" rel="noreferrer" href={"mailto:" + props.wedstrijd.mail} className="belangrijke_info_button belangrijke_info_mail">Mail</a> : "")}
+            {("mail" in props.wedstrijd && props.wedstrijd.mail ? <MailLink user={props.wedstrijd.mail} domain={props.wedstrijd.mailDomein} className="belangrijke_info_button belangrijke_info_mail" newTab>Mail</MailLink> : "")}
             {("instagram" in props.wedstrijd && props.wedstrijd.instagram ? <a target="_blank" rel="noreferrer" href={props.wedstrijd.instagram} className="belangrijke_info_button belangrijke_info_insta">Instagram</a> : "")}
             {(props.wedstrijd.bepalingen && props.wedstrijd.bepalingen !== "" ? <a target="_blank" rel="noreferrer" href={props.wedstrijd.bepalingen} className="belangrijke_info_button">Wedstrijdbepalingen</a> : "")}
         </div>

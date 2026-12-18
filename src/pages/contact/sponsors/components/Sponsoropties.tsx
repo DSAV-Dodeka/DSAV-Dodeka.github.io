@@ -3,6 +3,7 @@ import "./Sponsoropties.scss";
 import maltha from "$images/sponsors/maltha.png";
 import sponsoropties from "$images/sponsors/sponsoropties.webp";
 import virtuoos from "$images/sponsors/virtuoos.webp";
+import MailLink from "$components/MailLink";
 
 
 function Sponsoropties() {
@@ -18,14 +19,7 @@ function Sponsoropties() {
           variëren van advertenties in het jaarboek of op instagram tot logo’s
           op het shirt of website. Indien u geïnteresseerd bent in sponsoren
           kunt u voor meer informatie mailen naar{" "}
-          <a
-            target="_blank"
-            rel="noreferrer"
-            className="linktomail_1"
-            href="mailto:samenwerking@dsavdodeka.nl"
-          >
-            samenwerking@dsavdodeka.nl
-          </a>
+          <MailLink user="samenwerking" className="linktomail_1" newTab />
           .
         </p>
 

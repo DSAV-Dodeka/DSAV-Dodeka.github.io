@@ -4,6 +4,7 @@ import "./ContactBar.scss";
 import Heading from "./Heading";
 import maltha from "$images/sponsors/maltha.png";
 import virtuoos from "$images/sponsors/virtuoos.webp";
+import MailLink from "$components/MailLink";
 
 
 function ContactBar() {
@@ -16,9 +17,7 @@ function ContactBar() {
         <div className="bar_info">
           <p>
             Email:{" "}
-            <a href="mailto:bestuur@dsavdodeka.nl" className="bar_link">
-              bestuur@dsavdodeka.nl
-            </a>
+            <MailLink user="bestuur" className="bar_link" />
           </p>
           <p>
             Trainingslocatie:{" "}

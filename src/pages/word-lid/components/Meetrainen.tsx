@@ -3,6 +3,7 @@ import Header from "../../../components/Header";
 import ContactButtons from "../../../components/ContactButtons";
 import "./Meetrainen.scss";
 import wordlid from "$images/word_lid/wordLid.webp";
+import MailLink from "$components/MailLink";
 
 function Meetrainen() {
   return (
@@ -33,14 +34,7 @@ function Meetrainen() {
         <p className="meetrainen_uitschrijven">
           Wil je je uitschrijven bij D.S.A.V. Dodeka? Stuur dan uiterlijk 4
           weken voor het einde van het kwartaal een mailtje naar{" "}
-          <a
-            target="_blank"
-            rel="noreferrer"
-            href="mailto:bestuur@dsavdodeka.nl"
-            className="meetrainen_uitschrijflink"
-          >
-            bestuur@dsavdodeka.nl
-          </a>
+          <MailLink user="bestuur" className="meetrainen_uitschrijflink" newTab />
           . Onze kwartalen lopen van september t/m november, december t/m
           februari, maart t/m mei en juni t/m augustus.
         </p>
