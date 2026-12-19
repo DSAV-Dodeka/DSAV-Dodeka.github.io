@@ -1,6 +1,16 @@
 {
   "updates": [
     {
+      "id": "fix-email-spam-bescherming",
+      "datum": "18-12-2026",
+      "titel": "E-mailadressen beschermd tegen spam",
+      "beschrijving": "Het bestuur kreeg veel spam doordat bots e-mailadressen van de site afhaalden. Alle e-mailadressen op de site (bestuur, commissies, wedstrijden en de vertrouwenscontactpersonen) worden nu pas in je browser in elkaar gezet. Voor jou werkt een mailtje sturen precies hetzelfde, maar spambots vinden niets meer.",
+      "categorie": "fix",
+      "grootte": "klein",
+      "auteur": "Jefry",
+      "link": "/contact"
+    },
+    {
       "id": "content-owee-banner-uit",
       "datum": "12-09-2026",
       "titel": "OWee-banner van de homepage gehaald",

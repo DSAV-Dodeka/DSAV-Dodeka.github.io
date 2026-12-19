@@ -1,6 +1,7 @@
 import old_foto from "../../../images/vereniging/oudleden/old_temp.webp";
 import "./old.scss";
 import PageTitle from "../../../components/PageTitle";
+import MailLink from "$components/MailLink";
 
 function OLD() {
   return (
@@ -28,7 +29,7 @@ function OLD() {
 
           <p>
             Enthousiast geworden? Voor vragen en inschrijven, mail naar{" "}
-            <a href="mailto:ouddodeka@gmail.com">ouddodeka@gmail.com</a>. Wil je
+            <MailLink user="ouddodeka" domain="gmail.com" />. Wil je
             meteen in de OLD appgroep? Stuur dan je telefoonnummer mee via de
             mail!
           </p>
