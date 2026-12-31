@@ -2,9 +2,17 @@ import { useState } from "react";
 import PageTitle from "../../../components/PageTitle";
 import Record from "./components/Record";
 import RecordText from "../../../content/Records.json";
+import { useT, navStrings } from "$functions/i18n.ts";
 import "./Records.scss";
 
+const recordStrings = {
+  nl: { women: "Vrouwen", men: "Mannen", outdoor: "Outdoor", indoor: "Indoor" },
+  en: { women: "Women", men: "Men", outdoor: "Outdoor", indoor: "Indoor" },
+};
+
 function Records() {
+  const nav = useT(navStrings);
+  const s = useT(recordStrings);
   const [locatie, setLocatie] = useState("Outdoor");
   const [geslacht, setGeslacht] = useState("Vrouwen");
   const [activeRecord, setActiveRecord] = useState("none");
@@ -15,7 +23,7 @@ function Records() {
 
   return (
     <div className="records">
-      <PageTitle title="Records" />
+      <PageTitle title={nav.records} />
       <div className="toggles">
         <div className="toggle">
           <p
@@ -28,7 +36,7 @@ function Records() {
               setActiveRecord("none");
             }}
           >
-            Vrouwen
+            {s.women}
           </p>
           <p
             className={
@@ -40,7 +48,7 @@ function Records() {
               setActiveRecord("none");
             }}
           >
-            Mannen
+            {s.men}
           </p>
         </div>
         <div className="toggle">
@@ -54,7 +62,7 @@ function Records() {
               setActiveRecord("none");
             }}
           >
-            Outdoor
+            {s.outdoor}
           </p>
           <p
             className={
@@ -66,7 +74,7 @@ function Records() {
               setActiveRecord("none");
             }}
           >
-            Indoor
+            {s.indoor}
           </p>
         </div>
       </div>

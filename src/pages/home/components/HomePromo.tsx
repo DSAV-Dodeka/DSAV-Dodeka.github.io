@@ -1,14 +1,16 @@
-import { Link } from "react-router";
+import LocaleLink from "$components/LocaleLink";
+import { useT, homeStrings } from "$functions/i18n.ts";
 import "./HomePromo.scss";
 
 function HomePromo() {
+  const s = useT(homeStrings);
   return (
-    <Link to={"/owee"} className="home_promo_link">
+    <LocaleLink to={"/owee"} className="home_promo_link">
       <div className="home_promo">
-        <span className="home_promo_date">16&ndash;20 aug</span>
+        <span className="home_promo_date">{s.promoDate}</span>
         <div className="home_promo_text">
-          <p className="home_promo_title">Wij zijn op de OWee!</p>
-          <p className="home_promo_sub">Bekijk al onze activiteiten</p>
+          <p className="home_promo_title">{s.promoTitle}</p>
+          <p className="home_promo_sub">{s.promoSub}</p>
         </div>
         <span className="home_promo_cta" aria-hidden="true">
           <svg
@@ -20,7 +22,7 @@ function HomePromo() {
           </svg>
         </span>
       </div>
-    </Link>
+    </LocaleLink>
   );
 }
 

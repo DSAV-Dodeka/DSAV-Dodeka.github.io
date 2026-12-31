@@ -1,10 +1,14 @@
 import PageTitle from "../../../components/PageTitle";
 import Commissie from "./components/Commissie";
-import CommissiesText from "../../../content/Commissies.json";
+import CommissiesTextNl from "../../../content/Commissies.json";
+import CommissiesTextEn from "../../../content/Commissies.en.json";
+import { useContent, useT, navStrings } from "$functions/i18n.ts";
 import "./commissies.scss";
 import { getHashedImageUrl } from "../../../functions/links";
 
 function Commissies() {
+    const CommissiesText = useContent(CommissiesTextNl, CommissiesTextEn);
+    const nav = useT(navStrings);
     const scrollToCommissie = (name: string) => {
         const element = document.getElementById(name);
         if (element) {
@@ -13,7 +17,7 @@ function Commissies() {
     };
     return (
         <div>
-            <PageTitle title="Commissies" />
+            <PageTitle title={nav.commissies} />
             <div className="commissieNav">
                 {CommissiesText.commissies.map((commissie) => (
                 <div

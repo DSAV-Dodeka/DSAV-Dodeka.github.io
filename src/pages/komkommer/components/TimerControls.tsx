@@ -1,4 +1,5 @@
 import type { Phase } from "../utils";
+import { useT } from "$functions/i18n.ts";
 
 interface TimerControlsProps {
   phase: Phase;
@@ -8,6 +9,11 @@ interface TimerControlsProps {
   onRestart: () => void;
 }
 
+const strings = {
+  nl: { start: "Start", stop: "Stop", done: "Klaar", restart: "Opnieuw" },
+  en: { start: "Start", stop: "Stop", done: "Done", restart: "Restart" },
+};
+
 export function TimerControls({
   phase,
   onStart,
@@ -15,11 +21,12 @@ export function TimerControls({
   onDone,
   onRestart,
 }: TimerControlsProps) {
+  const s = useT(strings);
   if (phase === "idle") {
     return (
       <div className="timer-controls">
         <button className="timer-controls__main" onClick={onStart}>
-          Start
+          {s.start}
         </button>
       </div>
     );
@@ -29,11 +36,11 @@ export function TimerControls({
     return (
       <div className="timer-controls">
         <button className="timer-controls__main" onClick={onStop}>
-          Stop
+          {s.stop}
         </button>
         <div className="timer-controls__secondary">
           <button className="timer-controls__done" onClick={onDone}>
-            Klaar
+            {s.done}
           </button>
         </div>
       </div>
@@ -44,7 +51,7 @@ export function TimerControls({
     return (
       <div className="timer-controls">
         <button className="timer-controls__main" onClick={onRestart}>
-          Opnieuw
+          {s.restart}
         </button>
       </div>
     );

@@ -1,8 +1,36 @@
 import { useState } from "react";
 import type { TrainingRun } from "../../../functions/sprint-calculator";
 import { PRESET_DISTANCES, PRESET_PERCENTAGES } from "../../../functions/sprint-calculator";
+import { useT } from "$functions/i18n.ts";
 
 const PRESET_DURATIONS = [20, 25, 30, 35, 40, 45, 50, 55, 60];
+
+const strings = {
+  nl: {
+    heading: "Trainingsschema",
+    distance: "Afstand",
+    duration: "Duur",
+    runLabel: (n: number) => `Loopje ${n}`,
+    deleteTitle: "Verwijderen",
+    custom: "Aangepast...",
+    meterPh: "meter",
+    secPh: "sec",
+    percentPh: "%",
+    addRun: "Loopje toevoegen",
+  },
+  en: {
+    heading: "Training schedule",
+    distance: "Distance",
+    duration: "Duration",
+    runLabel: (n: number) => `Run ${n}`,
+    deleteTitle: "Delete",
+    custom: "Custom...",
+    meterPh: "metres",
+    secPh: "sec",
+    percentPh: "%",
+    addRun: "Add run",
+  },
+};
 
 interface TrainingSchemaBuilderProps {
   runs: TrainingRun[];
@@ -14,7 +42,7 @@ interface TrainingSchemaBuilderProps {
 }
 
 function TrainingSchemaBuilder({ runs, mode, onAddRun, onRemoveRun, onUpdateRun, onModeChange }: TrainingSchemaBuilderProps) {
-  // Track which runs have custom values selected (not matching a preset)
+  const s = useT(strings);
   const [customDistance, setCustomDistance] = useState<Record<number, boolean>>({});
   const [customDuration, setCustomDuration] = useState<Record<number, boolean>>({});
   const [customPercentage, setCustomPercentage] = useState<Record<number, boolean>>({});
@@ -74,7 +102,7 @@ function TrainingSchemaBuilder({ runs, mode, onAddRun, onRemoveRun, onUpdateRun,
 
   return (
     <section className="training-schema">
-      <h2>Trainingsschema</h2>
+      <h2>{s.heading}</h2>
 
       <div className={`training-schema__mode-toggle${mode === "duration" ? " training-schema__mode-toggle--duration" : ""}`}>
         <button
@@ -82,14 +110,14 @@ function TrainingSchemaBuilder({ runs, mode, onAddRun, onRemoveRun, onUpdateRun,
           className={`training-schema__mode-btn ${mode === "distance" ? "training-schema__mode-btn--active" : ""}`}
           onClick={() => onModeChange("distance")}
         >
-          Afstand
+          {s.distance}
         </button>
         <button
           type="button"
           className={`training-schema__mode-btn ${mode === "duration" ? "training-schema__mode-btn--active" : ""}`}
           onClick={() => onModeChange("duration")}
         >
-          Duur
+          {s.duration}
         </button>
       </div>
 
@@ -97,20 +125,18 @@ function TrainingSchemaBuilder({ runs, mode, onAddRun, onRemoveRun, onUpdateRun,
         {runs.map((run, index) => (
           <div key={run.id} className="training-schema__run-row">
             <div className="training-schema__run-header">
-              <span className="training-schema__run-label">Loopje {index + 1}</span>
+              <span className="training-schema__run-label">{s.runLabel(index + 1)}</span>
               <button
                 type="button"
                 className="training-schema__delete-btn"
                 onClick={() => onRemoveRun(run.id)}
-                title="Verwijderen"
+                title={s.deleteTitle}
               >
                 ×
               </button>
             </div>
 
-            {/* Distance/Duration + Percentage side by side */}
             <div className="training-schema__run-fields">
-              {/* Distance or Duration selector */}
               <div className="training-schema__run-field">
                 {mode === "distance" ? (
                 <>
@@ -122,7 +148,7 @@ function TrainingSchemaBuilder({ runs, mode, onAddRun, onRemoveRun, onUpdateRun,
                     {PRESET_DISTANCES.map((d) => (
                       <option key={d} value={String(d)}>{d}m</option>
                     ))}
-                    <option value="custom">Aangepast...</option>
+                    <option value="custom">{s.custom}</option>
                   </select>
                   {isCustomDistance(run) && (
                     <input
@@ -130,7 +156,7 @@ function TrainingSchemaBuilder({ runs, mode, onAddRun, onRemoveRun, onUpdateRun,
                       className="training-schema__input"
                       min={1}
                       max={1000}
-                      placeholder="meter"
+                      placeholder={s.meterPh}
                       value={run.distance ?? ""}
                       onChange={(e) => handleCustomDistanceInput(run.id, e.target.value)}
                     />
@@ -146,7 +172,7 @@ function TrainingSchemaBuilder({ runs, mode, onAddRun, onRemoveRun, onUpdateRun,
                     {PRESET_DURATIONS.map((d) => (
                       <option key={d} value={String(d)}>{d}s</option>
                     ))}
-                    <option value="custom">Aangepast...</option>
+                    <option value="custom">{s.custom}</option>
                   </select>
                   {isCustomDuration(run) && (
                     <input
@@ -154,7 +180,7 @@ function TrainingSchemaBuilder({ runs, mode, onAddRun, onRemoveRun, onUpdateRun,
                       className="training-schema__input"
                       min={1}
                       max={300}
-                      placeholder="sec"
+                      placeholder={s.secPh}
                       value={run.duration ?? ""}
                       onChange={(e) => handleCustomDurationInput(run.id, e.target.value)}
                     />
@@ -163,7 +189,6 @@ function TrainingSchemaBuilder({ runs, mode, onAddRun, onRemoveRun, onUpdateRun,
               )}
             </div>
 
-            {/* Percentage selector */}
             <div className="training-schema__run-field">
               <select
                 className="training-schema__select"
@@ -173,7 +198,7 @@ function TrainingSchemaBuilder({ runs, mode, onAddRun, onRemoveRun, onUpdateRun,
                 {SORTED_PERCENTAGES.map((p) => (
                   <option key={p} value={String(p)}>{p}%</option>
                 ))}
-                <option value="custom">Aangepast...</option>
+                <option value="custom">{s.custom}</option>
               </select>
               {isCustomPercentage(run) && (
                 <input
@@ -181,7 +206,7 @@ function TrainingSchemaBuilder({ runs, mode, onAddRun, onRemoveRun, onUpdateRun,
                   className="training-schema__input"
                   min={50}
                   max={100}
-                  placeholder="%"
+                  placeholder={s.percentPh}
                   value={run.percentage}
                   onChange={(e) => handleCustomPercentageInput(run.id, e.target.value)}
                 />
@@ -197,7 +222,7 @@ function TrainingSchemaBuilder({ runs, mode, onAddRun, onRemoveRun, onUpdateRun,
         className="training-schema__add-btn"
         onClick={onAddRun}
       >
-        Loopje toevoegen
+        {s.addRun}
       </button>
     </section>
   );

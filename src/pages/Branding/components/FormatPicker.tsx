@@ -1,4 +1,10 @@
+import { useT } from "$functions/i18n.ts";
 import "./FormatPicker.scss";
+
+const strings = {
+  nl: { downloadAs: "Download als:" },
+  en: { downloadAs: "Download as:" },
+};
 
 export const DOWNLOAD_FORMATS = ["svg", "png"] as const;
 export type DownloadFormat = (typeof DOWNLOAD_FORMATS)[number];
@@ -20,13 +26,14 @@ interface FormatPickerProps {
 
 function FormatPicker({ logoName, logoId, colorVariant, previewSrc }: FormatPickerProps) {
   const isDark = colorVariant === "dark";
+  const s = useT(strings);
 
   return (
     <div className="format-picker">
       <div className={`format-picker__preview ${isDark ? "format-picker__preview--light" : "format-picker__preview--dark"}`}>
         <img src={previewSrc} alt={logoName} />
       </div>
-      <p className="format-picker__subtitle">Download als:</p>
+      <p className="format-picker__subtitle">{s.downloadAs}</p>
       <ul className="format-picker__list">
         {DOWNLOAD_FORMATS.map((format) => {
           const href = buildDownloadPath(previewSrc, format);

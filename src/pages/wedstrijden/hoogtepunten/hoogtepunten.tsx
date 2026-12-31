@@ -1,7 +1,9 @@
 import PageTitle from "../../../components/PageTitle";
 import Wedstrijd from "./components/Wedstrijd.tsx";
 import "./Hoogtepunten.scss";
-import Wedstrijden from "../../../content/Hoogtepunten.json";
+import WedstrijdenNl from "../../../content/Hoogtepunten.json";
+import WedstrijdenEn from "../../../content/Hoogtepunten.en.json";
+import { useT, useContent, navStrings } from "$functions/i18n.ts";
 
 interface Prijs {
   plaats: number;
@@ -17,9 +19,11 @@ interface HoogtepuntItem {
 }
 
 const Hoogtepunten = () => {
+    const nav = useT(navStrings);
+    const Wedstrijden = useContent(WedstrijdenNl, WedstrijdenEn);
     return (
         <>
-            <PageTitle title="Hoogtepunten"/>
+            <PageTitle title={nav.hoogtepunten}/>
             {Wedstrijden.wedstrijden.map((item: HoogtepuntItem) => {
                 return <Wedstrijd key={item.wedstrijd} naam={item.wedstrijd} foto={item.foto} prijzen={item.prijzen} prestaties={item.prestaties}/>
             })}

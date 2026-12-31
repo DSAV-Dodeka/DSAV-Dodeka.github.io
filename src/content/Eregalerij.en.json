@@ -1,0 +1,95 @@
+{
+    "Ereleden": [
+        {
+            "naam": "Abel Kappenburg",
+            "redenen": [
+                "Founder of the club",
+                "Drove strong promotion of what was then still DSAV'40",
+                "Transferred knowledge of committees from other student associations"
+            ],
+            "foto": "abel.webp"
+        },
+        {
+            "naam": "Bart Groeneveld",
+            "redenen": [
+                "Founder of the club",
+                "As board member of AV'40, developed good contact between AV'40 and Dodeka"
+            ],
+            "foto": "bart.webp"
+        },
+        {
+            "naam": "Jasper Rou",
+            "redenen": [
+                "Founder of the club",
+                "Also chair of the second board",
+                "Very active as a coach since the start of the club"
+            ],
+            "foto": "jasper.webp"
+        },
+        {
+            "naam": "Emile Vink",
+            "redenen": [
+                "Founder of the club",
+                "Took the first steps in the club's finances"
+            ],
+            "foto": "emile.webp"
+        }
+
+    ],
+    "Leden van verdienste": [
+        {
+            "naam": "Koen Stapel",
+            "redenen": [
+                "Two-year board member (Athletics commissioner and chair)",
+                "Very active as a coach for nearly his entire membership",
+                "Major contribution to the culture within the club"
+            ],
+            "foto": "koen.webp"
+        },
+        {
+            "naam": "Stefan Pol",
+            "redenen": [
+                "Two-year treasurer of the club",
+                "Set up a dedicated account and took other important financial steps",
+                "First official new member of DSAV'40"
+            ],
+            "foto": "stefan.webp"
+        },
+        {
+            "naam": "Thomas Albers",
+            "redenen": [
+                "Active in an enormous number of committees, working groups and on the advisory board",
+                "Major support for multiple boards"
+            ],
+            "foto": "thomas.webp"
+        },
+        {
+            "naam": "Jefry el Bhwash",
+            "redenen": [
+                "Secretary of Board 4",
+                "At Dodeka actively involved in drafting the brand guide, automation, and also being a DJ and coach",
+                "Member of both the interim committee and the founding group, and was of invaluable help in the founding"
+            ],
+            "foto": "jefry.webp"
+        },
+        {
+            "naam": "Aniek Sips",
+            "redenen": [
+                "Athletics commissioner of Board 3",
+                "Co-founded the running group and was active in it as a coach for years",
+                "With the articles-of-association working group drafted both the articles and internal regulations"
+            ],
+            "foto": "aniek.webp"
+        },
+        {
+            "naam": "Lianne Folkerts",
+            "redenen": [
+                "Chair of Board 4",
+                "With the articles-of-association working group drafted both the articles and internal regulations",
+                "Member of both the interim committee and the founding group"
+            ],
+            "foto": "lianne.webp"
+        }
+    ]
+
+}

@@ -1,7 +1,9 @@
 import { useState } from "react";
-import { useNavigate, Link } from "react-router";
+import { useNavigate } from "react-router";
 import { useQueryClient } from "@tanstack/react-query";
 import { useSessionInfo } from "$functions/query.ts";
+import { useT, profileStrings } from "$functions/i18n.ts";
+import LocaleLink from "$components/LocaleLink";
 import * as api from "$functions/backend.ts";
 import PageTitle from "$components/PageTitle.tsx";
 import "./profile.css";
@@ -10,6 +12,7 @@ export default function Profile() {
   const navigate = useNavigate();
   const queryClient = useQueryClient();
   const { data: session, isLoading } = useSessionInfo();
+  const profileT = useT(profileStrings);
   const [loading, setLoading] = useState(false);
   const [status, setStatus] = useState("");
 
@@ -74,11 +77,8 @@ export default function Profile() {
 
       {!session.user.permissions.includes("member") ? (
         <div className="profile-inactive-banner">
-          <strong>Lidmaatschap inactief</strong>
-          <p>
-            Je account is niet meer actief als lid van D.S.A.V. Dodeka. Neem
-            contact op met het bestuur als je denkt dat dit niet klopt.
-          </p>
+          <strong>{profileT.inactiveHeading}</strong>
+          <p>{profileT.inactiveBody}</p>
         </div>
       ) : null}
 
@@ -119,23 +119,23 @@ export default function Profile() {
       <div className="profile-section">
         <h3>Account Settings</h3>
         <div className="profile-actions">
-          <Link to="/account/email-update" className="profile-action-card">
+          <LocaleLink to="/account/email-update" className="profile-action-card">
             <div className="profile-action-icon">📧</div>
             <div className="profile-action-content">
               <h4>Update Email Address</h4>
               <p>Change your email address</p>
             </div>
-          </Link>
+          </LocaleLink>
 
-          <Link to="/account/password-reset" className="profile-action-card">
+          <LocaleLink to="/account/password-reset" className="profile-action-card">
             <div className="profile-action-icon">🔒</div>
             <div className="profile-action-content">
               <h4>Reset Password</h4>
               <p>Change your password</p>
             </div>
-          </Link>
+          </LocaleLink>
 
-          <Link
+          <LocaleLink
             to="/account/delete"
             className="profile-action-card profile-action-card-danger"
           >
@@ -144,7 +144,7 @@ export default function Profile() {
               <h4>Delete Account</h4>
               <p>Permanently delete your account</p>
             </div>
-          </Link>
+          </LocaleLink>
         </div>
       </div>
 

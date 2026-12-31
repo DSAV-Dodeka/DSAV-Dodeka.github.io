@@ -1,0 +1,52 @@
+{
+    "besturen": [
+         {
+            "naam": "Board 8",
+            "leden": [["Wyna Meewisse","Chair"],["Chiem Denen","Secretary"], ["Tim Pennings","Treasurer"],["Kyllian van Leeuwen","Athletics Commissioner"], ["Ivar Vialard","Internal Commissioner"]],
+            "jaar": "2026/2027",
+            "foto": "bestuur_8lol.webp"
+        },
+        {
+            "naam": "Board 7",
+            "leden": [["Merel Blaauw","Chair"],["Lou Bijman","Secretary"], ["Sven van Weezep","Treasurer"],["Xylander Parqui","Athletics Commissioner"], ["Anne Hinrichs","Internal Commissioner"]],
+            "jaar": "2025/2026",
+            "foto": "bestuur_7.webp"
+        },
+        {
+            "naam": "Board 6",
+            "leden": [["Joris Gudde","Chair"],["Itse Veltmeijer","Secretary"], ["Tobias Steevensz","Treasurer"],["Anna Lusthof","Athletics Commissioner"], ["Tijmen Hoedjes","Internal Commissioner"]],
+            "jaar": "2024/2025",
+            "foto": "bestuur_6.webp"
+        },
+        {
+            "naam": "Board 5",
+            "leden": [["Anne-Wil van Werkhoven","Chair"],["Sanne van Beek","Secretary"], ["Marien Sips","Treasurer"],["Sanne Diepen","Athletics Commissioner"], ["Tim Creusen","Internal Commissioner"]],
+            "jaar": "2023/2024",
+            "foto": "bestuur_5.webp"
+        },
+        {
+            "naam": "Board 4",
+            "leden": [["Lianne Folkerts","Chair"], ["Jefry el Bhwash","Secretary"], ["Simon Loose","Treasurer"], ["Saana Taal","Athletics Commissioner"]],
+            "jaar": "2022/2023",
+            "foto": "bestuur_4.webp"
+        },
+        {
+            "naam": "Board 3",
+            "leden": [["Koen Stapel","Chair"],["Fieke Witte","Secretary"],["Stefan Pol","Treasurer"], ["Aniek Sips","Athletics Commissioner"]],
+            "jaar": "2021/2022",
+            "foto": "bestuur_3.webp"
+        },
+        {
+            "naam": "Board 2",
+            "leden": [["Koen Stapel"],["Donne Gerlich"],["Jasper Rou"],["Stefan Pol"]],
+            "jaar": "2020/2021",
+            "foto": "bestuur_2.webp"
+        },
+        {
+            "naam": "Board 1",
+            "leden": [["Bart Groeneveld"],["Emile Vink"],["Abel Kappenburg"],["Jasper Rou"]],
+            "jaar": "2019/2020",
+            "foto": "bestuur_1.webp"
+        }
+    ]
+}

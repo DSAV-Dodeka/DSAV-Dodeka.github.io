@@ -9,7 +9,7 @@ export default {
       (path) => `/wedstrijden${path}`,
     );
 
-    return [
+    const staticPaths = [
       "/",
       "/owee",
       "/word_lid",
@@ -41,5 +41,11 @@ export default {
       "/trainings_schema",
       "/training_schema",
     ];
+
+    const englishPaths = staticPaths.map((path) =>
+      path === "/" ? "/en" : `/en${path}`,
+    );
+
+    return [...staticPaths, ...englishPaths];
   },
 } satisfies Config;

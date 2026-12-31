@@ -1,0 +1,313 @@
+{
+    "wedstrijden": [
+        {
+            "wedstrijd": "NSK Track 2026",
+            "foto": "nsk_baan_2026.jpg",
+            "prijzen": [
+                { "naam": "Tijmen Hoedjes", "plaats": 2, "afstand": "800m" },
+                { "naam": "Stein Glastra", "plaats": 3, "afstand": "800m" },
+                { "naam": "Tijmen Hoedjes", "plaats": 1, "afstand": "1500m" },
+                { "naam": "Stein Glastra", "plaats": 3, "afstand": "1500m" },
+                { "naam": "Dodekaravaan", "plaats": 3, "afstand": "Olym relay (m)" },
+                { "naam": "Dodekalorieën", "plaats": 2, "afstand": "4x100m (m)" },
+                { "naam": "Tobias Steevensz", "plaats": 3, "afstand": "Triple jump" },
+                { "naam": "Xylander Parqui", "plaats": 2, "afstand": "Pole vault" },
+                { "naam": "Eric van Pijlen", "plaats": 3, "afstand": "Pole vault" },
+                { "naam": "Robina Negenman", "plaats": 1, "afstand": "400m" },
+                { "naam": "Robina Negenman", "plaats": 1, "afstand": "100mH" },
+                { "naam": "Robina Negenman", "plaats": 1, "afstand": "400mH" },
+                { "naam": "Dodekanonnen", "plaats": 3, "afstand": "4x100m (w)" },
+                { "naam": "Sanne Diepen", "plaats": 3, "afstand": "Javelin" },
+                { "naam": "Anne-Wil van Werkhoven", "plaats": 1, "afstand": "Triple jump" },
+                { "naam": "Jean-Baptiste Auffret", "plaats": 1, "afstand": "800m" },
+                { "naam": "Ivar Vialard", "plaats": 2, "afstand": "High jump" },
+                { "naam": "Ivar Vialard", "plaats": 2, "afstand": "Triple jump" },
+                { "naam": "Robin Beijer", "plaats": 3, "afstand": "800m" }
+            ],
+            "prestaties": [
+                "Nothing beats Groningen! Over 30 athletes travelled to the far north",
+                "In the men's 800m, the podium was entirely Dodeka blue",
+                "Anne-Wil, Robina, JB and Ymme broke the club records in triple jump, 400m, 800m and 3000m SC"
+            ]
+        },
+        {
+            "wedstrijd": "NSK Combined Events 2026",
+            "foto": "nsk_meerkamp_2026.webp",
+            "prijzen": [
+                { "naam": "Tijmen Hoedjes", "plaats": 1, "afstand": "Running combined event" },
+                { "naam": "Robin Beijer", "plaats": 1, "afstand": "Running combined event" },
+                { "naam": "Lou Bijman", "plaats": 3, "afstand": "Running combined event" },
+                { "naam": "Robina Negenman", "plaats": 2, "afstand": "Heptathlon" }
+            ],
+            "prestaties": [
+                "Sven equalled the high jump club record with 1.95m",
+                "Robin and Tijmen win the running combined event — Robin for the fifth time in a row",
+                "Unique: Saana took part in both the throwing combined event and the running combined event"
+            ]
+        },
+        {
+            "wedstrijd": "NSK Ekiden 2026",
+            "foto": "nsk_ekiden_2026.webp",
+            "prijzen": [
+                { "naam": "Dodekampioenen", "plaats": 1, "afstand": "Marathon relay mixed" }
+            ],
+            "prestaties": [
+                "There were 4 Dodeka teams in total, with as many as 2 men's teams",
+                "The sun was shining on this first day of spring",
+                "During dinner we cosily watched the World Indoors."
+            ]
+        },
+        {
+            "wedstrijd": "NSK Indoor 2026",
+            "foto": "nsk_indoor_2026.webp",
+            "prijzen": [
+                { "naam": "Stein Glastra", "plaats": 3, "afstand": "800m" },
+                { "naam": "Koen Stapel", "plaats": 2, "afstand": "Pole vault" },
+                { "naam": "Tobias Steevensz", "plaats": 3, "afstand": "Long jump" },
+                { "naam": "Robina Negenman", "plaats": 1, "afstand": "400m" },
+                { "naam": "Dodekanonnen", "plaats": 3, "afstand": "4x200m mixed" },
+                { "naam": "Ivar Vialard", "plaats": 3, "afstand": "Triple jump" }
+            ],
+            "prestaties": [
+                "No fewer than 7 Dodeka records were set...",
+                "... and a record haul of as many as 6 medals",
+                "Xylander snapped his pole (bucket-list moment for every pole vaulter)"
+            ]
+        },
+        {
+            "wedstrijd": "NSK Cross 2026",
+            "foto": "nsk_cross_2026.webp",
+            "prijzen": [
+                { "naam": "Stein Glastra", "plaats": 3, "afstand": "Short cross" },
+                { "naam": "Thymo Westerhof", "plaats": 3, "afstand": "Long cross" }
+            ],
+            "prestaties": [
+                "Stein and Thymo both earned their first NSK medal",
+                "This NSK Cross was in the snow for the first time in a long time!",
+                "At this NSK Dodeka once again won the ZeuS trophy"
+            ]
+        },
+        {
+            "wedstrijd": "NSK Stair Climb 2025",
+            "foto": "nsk_trap_2025.webp",
+            "prijzen": [
+                { "naam": "Lou Bijman", "plaats": 2, "afstand": "20 floors" },
+                { "naam": "Marien Sips", "plaats": 3, "afstand": "10 floors" }
+            ],
+            "prestaties": [
+                "Fewer participants than at our own Delft stair climb",
+                "During the fun relay an OV bike was carried up the stairs",
+                "Low point: B7 took part wearing Asterix shirts"
+            ]
+        },
+        {
+            "wedstrijd": "NSK Road 2025",
+            "foto": "nsk_weg_2025.webp",
+            "prijzen": [
+                { "naam": "Louisa Kenny", "plaats": 3, "afstand": "10 kilometres" },
+                { "naam": "Thymo Westerhof", "plaats": 2, "afstand": "10 kilometres BM" }
+            ],
+            "prestaties": [
+                "Two groups of 12 Dodekaëders travelled to Enschede for this NSK",
+                "As many as 4 men finished in the top 10 on the 10 kilometres",
+                "Kyllian ran both distances and the relay"
+            ]
+        },
+        {
+            "wedstrijd": "NSK Teams 2025",
+            "foto": "nsk_teams_2025.webp",
+            "prijzen": [
+                { "naam": "Team Dodeka", "plaats": 2, "afstand": "Women" }
+            ],
+            "prestaties": [
+                "This year we could again field two men's teams",
+                "Anne-Wil won the long jump with a PB in her final jump",
+                "The women's team took the silver medal"
+            ]
+        },
+        {
+            "wedstrijd": "NSK Track 2025",
+            "foto": "nsk_baan_2025.webp",
+            "prijzen": [
+                { "naam": "Robert", "plaats": 3, "afstand": "5000m" },
+                { "naam": "Stefan", "plaats": 3, "afstand": "400mH" },
+                { "naam": "Tobias", "plaats": 1, "afstand": "Triple jump" },
+                { "naam": "Tobias", "plaats": 3, "afstand": "Long jump" },
+                { "naam": "Dodeka women", "plaats": 3, "afstand": "Olym relay" },
+                { "naam": "Dodeka women", "plaats": 2, "afstand": "4x100m" },
+                { "naam": "Dodeka women", "plaats": 1, "afstand": "4x1500m" },
+                { "naam": "Sanne", "plaats": 2, "afstand": "Javelin" },
+                { "naam": "Koen", "plaats": 3, "afstand": "Pole vault" }
+            ],
+            "prestaties": [
+                "The women's 4x1500m ran more than a full lap ahead",
+                "Robert ran a club record on the 5000m",
+                "We were well represented again with 35 Dodekaëders"
+            ]
+        },
+        {
+            "wedstrijd": "NSK Ekiden 2025",
+            "foto": "nsk_ekiden_2025.webp",
+            "prijzen": [
+                { "naam": "Dodekampioenen", "plaats": 3, "afstand": "Men" }
+            ],
+            "prestaties": [
+                "Kyllian and Robert enjoyed it so much that they both ran double",
+                "Dodekapot hard rennen finishes 4th in the mixed category",
+                "Dodeka was present with 3 teams in faraway Groningen"
+            ]
+        },
+        {
+            "wedstrijd": "NSK Teams 2024",
+            "foto": "nsk_teams_2024.webp",
+            "prijzen": [
+                { "naam": "Team Dodeka", "plaats": 3, "afstand": "Men" },
+                { "naam": "Team Dodeka", "plaats": 3, "afstand": "Women" }
+            ],
+            "prestaties": [
+                "The men's and women's teams both earned the bronze medal",
+                "Robert wins the 5000m with a PB",
+                "There were so many enthusiastic members that two men's teams were formed"
+            ]
+        },
+        {
+            "wedstrijd": "NSK Track 2024",
+            "foto": "nsk_baan_2024.webp",
+            "prijzen": [
+                { "naam": "Jeroen van het Hof", "plaats": 1, "afstand": "Javelin" },
+                { "naam": "Bestafette", "plaats": 1, "afstand": "4x100m" },
+                { "naam": "Dodeka Dames", "plaats": 1, "afstand": "4x100m" },
+                { "naam": "Sven van Weezep", "plaats": 2, "afstand": "High jump" },
+                { "naam": "Robina Negenman", "plaats": 2, "afstand": "400mh" },
+                { "naam": "Koen Stapel", "plaats": 3, "afstand": "Pole vault" },
+                { "naam": "Robina Negenman", "plaats": 3, "afstand": "Shot put" }
+            ],
+            "prestaties": [
+                "The maximum 12 points for the ZeuS trophy were earned again",
+                "As many as 49 Dodekaëders travelled to Eindhoven for this NSK!",
+                "A heap of PBs fell on the Eindhoven track"
+            ]
+        },
+        {
+            "wedstrijd": "NSK Combined Events 2024",
+            "foto": "nsk_meerkamp_2024.webp",
+            "prijzen": [
+                { "naam": "Tijmen Hoedjes", "plaats": 1, "afstand": "Running combined event" },
+                { "naam": "Robin Beijer", "plaats": 1, "afstand": "Running combined event" },
+                { "naam": "Aniek Sips", "plaats": 2, "afstand": "Running combined event" },
+                { "naam": "Robina Negenman", "plaats": 2, "afstand": "Regular" },
+                { "naam": "Vera Schuurman", "plaats": 3, "afstand": "Intermediate" }
+            ],
+            "prestaties": [
+                "A total of 6 gold medals were up for grabs at this NSK",
+                "31 Dodekaëders took part in this home meet",
+                "Jefry el Bhwash out-jumps arch-rival Koen Stapel in the pole vault"
+            ]
+        },
+        {
+            "wedstrijd": "NSK Ekiden 2024",
+            "foto": "nsk_ekiden_2024.webp",
+            "prijzen": [
+                { "naam": "Ekidenderend", "plaats": 1, "afstand": "Marathon relay mixed" }
+            ],
+            "prestaties": [
+                "3 Dodeka teams travelled to Twente!",
+                "Matthijs even runs for two teams at once",
+                "Team Ekidenderend is only 40 minutes slower than the world record!"
+            ]
+        },
+        {
+            "wedstrijd": "NSK Indoor 2024",
+            "foto": "nsk_indoor_2024.webp",
+            "prijzen": [
+                { "naam": "Tijmen Hoedjes", "plaats": 2, "afstand": "1500 m" },
+                { "naam": "Niels Verheugd", "plaats": 1, "afstand": "Long jump" },
+                { "naam": "Bestafette 2.0", "plaats": 1, "afstand": "4x400 m" },
+                { "naam": "Koen Stapel", "plaats": 2, "afstand": "Pole vault" },
+                { "naam": "Suze de Vries", "plaats": 3, "afstand": "3000 m" },
+                { "naam": "Robina Negenman", "plaats": 3, "afstand": "Shot put" }
+            ],
+            "prestaties": [
+                "Niels Verheugd wins individual gold!",
+                "34 enthusiastic members travelled to Apeldoorn",
+                "The squash court was once again a big success"
+            ]
+        },
+        {
+            "wedstrijd": "NSK Cross 2024",
+            "foto": "nsk_cross_2024.webp",
+            "prijzen": [
+                { "naam": "Tijmen Hoedjes", "plaats": 3, "afstand": "Short cross" },
+                { "naam": "Tijmen Hoedjes", "plaats": 3, "afstand": "Sprint cross" },
+                { "naam": "Robert Meier", "plaats": 1, "afstand": "Long cross" },
+                { "naam": "Robin Beijer", "plaats": 1, "afstand": "Sprint cross" },
+                { "naam": "Robin Beijer", "plaats": 2, "afstand": "Short cross" },
+                { "naam": "Sanne van Beek", "plaats": 3, "afstand": "Short cross" },
+                { "naam": "Suze de Vries", "plaats": 3, "afstand": "Long cross" },
+                { "naam": "Dodekampioenen", "plaats": 1, "afstand": "Relay" }
+            ],
+            "prestaties": [
+                "Lots of medals won by our stars!",
+                "Many Dodekaëders made the long trip to Maastricht",
+                "Tijmen and Robin each won 2 individual medals!"
+            ]
+        },
+        {
+            "wedstrijd": "NSK Stair Climb 2023",
+            "foto": "nsk_trappenloop2023_landscape.webp",
+            "prijzen": [
+                { "naam": "Robin Beijer", "plaats": 1, "afstand": "10 floors" },
+                { "naam": "Marien Sips", "plaats": 1, "afstand": "10 floors" },
+                { "naam": "Robin Beijer", "plaats": 1, "afstand": "20 floors" },
+                { "naam": "Team LadderZat", "plaats": 2, "afstand": "Beerchase Mix" },
+                { "naam": "Vera Schuurman", "plaats": 3, "afstand": "10 floors" }
+            ],
+            "prestaties": [
+                "Robin Beijer wins the double!",
+                "The highlight was at the top of the stairs on the 20ᵉ floor.",
+                "As many as 20 Dodeka members climbed the stairs of the Erasmus building."
+            ]
+        },
+        {
+            "wedstrijd": "NSK Road 2023",
+            "foto": "nsk_weg_2023.webp",
+            "prijzen": [
+                { "naam": "Suze de Vries", "plaats": 1, "afstand": "5 kilometres" },
+                { "naam": "Team Dodeka", "plaats": 3, "afstand": "4x400 relay" }
+            ],
+            "prestaties": [
+                "At this NSK Dodeka brought home the ZeuS trophy!",
+                "Koen Stapel runs the 10 kilometres under the hour",
+                "Dodeka was present with as many as 19 individual athletes"
+            ]
+        },
+        {
+            "wedstrijd": "NSK Teams 2023",
+            "foto": "hoogtepunten_teams_2023.webp",
+            "prijzen": [
+                { "naam": "Team Dodeka", "plaats": 1, "afstand": "Men NSK Teams" },
+                { "naam": "Team Dodeka", "plaats": 2, "afstand": "Women NSK Teams" },
+                { "naam": "Team Dodeka", "plaats": 1, "afstand": "NSK Teams overall" }
+            ],
+            "prestaties": [
+                "Dodeka wins the NSK Teams rolling trophy for the first time!",
+                "The men won 8 of the 11 events",
+                "With 38 athletes we were the best-represented of all student cities"
+            ]
+        },
+        {
+            "wedstrijd": "NSK Ekiden 2023",
+            "foto": "hoogtepunten_ekiden_2023.webp",
+            "prijzen": [
+                { "naam": "Team Dodeka", "plaats": 1, "afstand": "Marathon relay mixed" },
+                { "naam": "Team Dodeka", "plaats": 2, "afstand": "Marathon relay women" },
+                { "naam": "Team Dodeka", "plaats": 3, "afstand": "Marathon relay men" }
+            ],
+            "prestaties": [
+                "This NSK was organised by our own committee",
+                "The Dodeka mixed team came 3rd overall",
+                "Dodeka was present with 6 teams in total"
+            ]
+        }
+    ]
+}

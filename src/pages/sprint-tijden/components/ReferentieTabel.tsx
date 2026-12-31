@@ -16,6 +16,44 @@ import {
   getExperienceLevelPRs,
   getTopLevelLabel,
 } from "../../../functions/sprint-calculator";
+import { useT, useLocale, type Locale } from "$functions/i18n.ts";
+
+const strings = {
+  nl: {
+    refTimes: "Referentietijden",
+    refDistances: "Referentieafstanden",
+    men: "Mannen",
+    women: "Vrouwen",
+    run: "Loopje",
+    distance: "Afstand",
+    prReference: "📊 PR Referentie per niveau",
+    levels: {
+      beginner: "Verse Sprinter",
+      novice: "Enthousiast",
+      intermediate: "Groeiend Talent",
+      gevorderd: "Doorgewinterd",
+      elite: "Sprintkanon",
+      legende: "Legende",
+    } as Record<Exclude<ExperienceLevel, "bolt">, string>,
+  },
+  en: {
+    refTimes: "Reference times",
+    refDistances: "Reference distances",
+    men: "Men",
+    women: "Women",
+    run: "Run",
+    distance: "Distance",
+    prReference: "📊 PB reference per level",
+    levels: {
+      beginner: "Fresh Sprinter",
+      novice: "Keen",
+      intermediate: "Rising Talent",
+      gevorderd: "Seasoned",
+      elite: "Sprint Cannon",
+      legende: "Legend",
+    } as Record<Exclude<ExperienceLevel, "bolt">, string>,
+  },
+};
 
 interface ReferentieTabelProps {
   runs: TrainingRun[];
@@ -35,14 +73,9 @@ const LEVELS: ExperienceLevel[] = [
 
 const LEVELS_WITH_BOLT: ExperienceLevel[] = [...LEVELS, "bolt"];
 
-function getLevelLabels(gender: Gender): Record<ExperienceLevel, string> {
+function getLevelLabels(gender: Gender, locale: Locale): Record<ExperienceLevel, string> {
   return {
-    beginner: "Verse Sprinter",
-    novice: "Enthousiast",
-    intermediate: "Groeiend Talent",
-    gevorderd: "Doorgewinterd",
-    elite: "Sprintkanon",
-    legende: "Legende",
+    ...strings[locale].levels,
     bolt: getTopLevelLabel(gender),
   };
 }
@@ -54,8 +87,10 @@ function ReferentieTabel({
   gender,
 }: ReferentieTabelProps) {
   const [showTable, setShowTable] = useState(false);
+  const s = useT(strings);
+  const locale = useLocale();
 
-  const levelLabels = getLevelLabels(gender);
+  const levelLabels = getLevelLabels(gender, locale);
   const experienceLevelPRs = getExperienceLevelPRs(gender);
 
   // Determine highlighted level
@@ -79,16 +114,16 @@ function ReferentieTabel({
       {validRuns.length > 0 && (
         <>
           {(["mannen", "vrouwen"] as const).map((g) => {
-            const gLabels = getLevelLabels(g);
+            const gLabels = getLevelLabels(g, locale);
             const gPRs = getExperienceLevelPRs(g);
             return (
               <div key={g}>
-                <h2>Referentie{isDurationMode ? "afstanden" : "tijden"} {g === "mannen" ? "Mannen" : "Vrouwen"}</h2>
+                <h2>{isDurationMode ? s.refDistances : s.refTimes} {g === "mannen" ? s.men : s.women}</h2>
                 <div className="referentie-tabel__table-scroll">
                   <table className="referentie-tabel__table">
                     <thead>
                       <tr>
-                        <th className="referentie-tabel__header">Loopje</th>
+                        <th className="referentie-tabel__header">{s.run}</th>
                         {LEVELS.map((level) => (
                           <th
                             key={level}
@@ -155,13 +190,13 @@ function ReferentieTabel({
           className="referentie-tabel__tooltip-trigger"
           onClick={() => setShowTable((prev) => !prev)}
         >
-          📊 PR Referentie per niveau <span className="referentie-tabel__mobile-arrow">{showTable ? "▲" : "▼"}</span>
+          {s.prReference} <span className="referentie-tabel__mobile-arrow">{showTable ? "▲" : "▼"}</span>
         </button>
         <div className={`referentie-tabel__tooltip-popup${showTable ? " referentie-tabel__tooltip-popup--open" : ""}`}>
           <table className="referentie-tabel__table">
             <thead>
               <tr>
-                <th className="referentie-tabel__header">Afstand</th>
+                <th className="referentie-tabel__header">{s.distance}</th>
                 {LEVELS_WITH_BOLT.map((level) => (
                   <th
                     key={level}

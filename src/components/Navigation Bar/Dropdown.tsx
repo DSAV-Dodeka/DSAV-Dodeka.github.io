@@ -1,5 +1,7 @@
 import { useState, useEffect } from "react";
-import { useLocation, Link } from "react-router";
+import { useLocation } from "react-router";
+import LocaleLink from "$components/LocaleLink";
+import { stripLocale } from "$functions/i18n.ts";
 import { useSessionInfo } from "$functions/query.ts";
 import "./Dropdown.scss";
 
@@ -25,19 +27,19 @@ function ProtectedItemClient({ to, name }: { to: string; name: string }) {
   const isMember = session?.user.permissions.includes("member") ?? false;
   if (!isMember) return null;
   return (
-    <Link to={to} className="dropdownElement">
+    <LocaleLink to={to} className="dropdownElement">
       {name}
-    </Link>
+    </LocaleLink>
   );
 }
 
 function Dropdown(props: DropdownProps) {
-  const location = useLocation().pathname;
+  const location = stripLocale(useLocation().pathname);
   const [active, setActive] = useState(false);
 
   return (
     <div id="navDropdown" onMouseLeave={() => setActive(false)}>
-      <Link
+      <LocaleLink
         to={props.path}
         onMouseEnter={() => setActive(true)}
         className={
@@ -48,7 +50,7 @@ function Dropdown(props: DropdownProps) {
         }
       >
         {props.name}
-      </Link>
+      </LocaleLink>
       <div
         onClick={() => setActive(false)}
         className={active ? "drop" : "dropHide"}
@@ -61,13 +63,13 @@ function Dropdown(props: DropdownProps) {
               name={item.name}
             />
           ) : (
-            <Link
+            <LocaleLink
               key={"pcDrop" + item.name}
               to={props.path + item.path}
               className={"dropdownElement"}
             >
               {item.name}
-            </Link>
+            </LocaleLink>
           ),
         )}
       </div>

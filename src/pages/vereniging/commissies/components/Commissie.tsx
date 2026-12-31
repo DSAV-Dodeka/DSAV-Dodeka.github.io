@@ -1,7 +1,21 @@
 import { useState, useEffect } from "react";
 import Header from "../../../../components/Header";
+import { useT } from "$functions/i18n.ts";
 import "./Commissie.scss";
 import { getHashedImageUrl } from "../../../../functions/links";
+
+const strings = {
+  nl: {
+    viewMembers: "Bekijk de leden",
+    viewCommittee: "Bekijk de commissie",
+    membersSuffix: " leden",
+  },
+  en: {
+    viewMembers: "View the members",
+    viewCommittee: "View the committee",
+    membersSuffix: " members",
+  },
+};
 
 interface CommissieLid {
   naam: string;
@@ -18,6 +32,7 @@ interface CommissieProps {
 }
 
 function Commissie(props: CommissieProps) {
+  const s = useT(strings);
   // useEffect required: window.innerWidth is unavailable during SSR/prerender.
   const [isClient, setIsClient] = useState(false);
 
@@ -69,7 +84,7 @@ function Commissie(props: CommissieProps) {
         <Header text={props.name} position="left" />
         <p className="commissieStukje">{props.info}</p>
         <div className="commissieSlider" onClick={() => slideIn()}>
-          <p className="commissieSliderMargin">Bekijk de leden</p>
+          <p className="commissieSliderMargin">{s.viewMembers}</p>
           <svg
             id=""
             xmlns="http://www.w3.org/2000/svg"
@@ -90,7 +105,7 @@ function Commissie(props: CommissieProps) {
       </div>
 
       <div className="commissieInfo roundedLeft">
-        <Header text={props.name + " leden"} position="left" />
+        <Header text={props.name + s.membersSuffix} position="left" />
         <div id={props.name + "scroll"} className="commissieLeden">
           {props.leden.map((lid) => (
             <div key={props.name + lid.naam} className="commissieLid">
@@ -115,7 +130,7 @@ function Commissie(props: CommissieProps) {
           >
             <path d="M13.025 1l-2.847 2.828 6.176 6.176h-16.354v3.992h16.354l-6.176 6.176 2.847 2.828 10.975-11z" />
           </svg>
-          <p>Bekijk de commissie</p>
+          <p>{s.viewCommittee}</p>
         </div>
       </div>
     </div>
@@ -125,7 +140,7 @@ function Commissie(props: CommissieProps) {
         <Header text={props.name} position="left" />
         <p className="commissieStukje">{props.info}</p>
         <div className="commissieSlider" onClick={() => slideIn()}>
-          <p className="commissieSliderMargin">Bekijk de leden</p>
+          <p className="commissieSliderMargin">{s.viewMembers}</p>
           <svg
             id=""
             xmlns="http://www.w3.org/2000/svg"
@@ -143,7 +158,7 @@ function Commissie(props: CommissieProps) {
       />
 
       <div className="commissieInfo roundedRight inverseMargin">
-        <Header text={props.name + " leden"} position="left" />
+        <Header text={props.name + s.membersSuffix} position="left" />
         <div id={props.name + "scroll"} className="commissieLeden">
           {props.leden.map((lid) => (
             <div key={props.name + lid.naam + "2"} className="commissieLid">
@@ -168,7 +183,7 @@ function Commissie(props: CommissieProps) {
           >
             <path d="M13.025 1l-2.847 2.828 6.176 6.176h-16.354v3.992h16.354l-6.176 6.176 2.847 2.828 10.975-11z" />
           </svg>
-          <p>Bekijk de commissie</p>
+          <p>{s.viewCommittee}</p>
         </div>
       </div>
 

@@ -1,8 +1,14 @@
 import "./Wedstrijd.scss";
 import { getHashedImageUrl } from "$functions/links";
+import { useT } from "$functions/i18n.ts";
 import goud from "$images/wedstrijden/goud.webp";
 import zilver from "$images/wedstrijden/zilver.webp";
 import brons from "$images/wedstrijden/brons.webp";
+
+const strings = {
+  nl: { prizes: "Prijzen", notable: "Bijzondere prestaties" },
+  en: { prizes: "Prizes", notable: "Notable performances" },
+};
 
 interface Prijs {
   plaats: number;
@@ -59,6 +65,7 @@ function getMedaille(prijzen: Prijs[], plek: number): string {
 }
 
 function Wedstrijd(props: WedstrijdProps) {
+  const s = useT(strings);
   return (
     <div className="wedstrijd_hoogtepunten">
       <div className="hoogtepunten_wedstrijd">{props.naam}</div>
@@ -69,7 +76,7 @@ function Wedstrijd(props: WedstrijdProps) {
 
       <div className="hoogtepunten_prijzen">
         <div className="hoogtepunten_titel_container">
-          <p className="hoogtepunten_titel">Prijzen</p>
+          <p className="hoogtepunten_titel">{s.prizes}</p>
         </div>
         <div className="hoogtepunten_medaille_container">
           <img className="hoogtepunten_medaille" src={goud} alt="" />
@@ -85,7 +92,7 @@ function Wedstrijd(props: WedstrijdProps) {
       <div className="hoogtepunten_divider"></div>
       <div className="hoogtepunten_prestaties">
         <div className="hoogtepunten_titel_container">
-          <p className="hoogtepunten_titel">Bijzondere prestaties</p>
+          <p className="hoogtepunten_titel">{s.notable}</p>
         </div>
         <div className="hoogtepunten_prestaties_container">
           <p className="hoogtepunten_text_prestatie">{props.prestaties[0]}</p>

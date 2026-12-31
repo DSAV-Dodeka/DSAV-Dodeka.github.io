@@ -13,7 +13,10 @@ import type {
 } from "../../functions/sprint-calculator";
 import { getLevelPRs, getExperienceLevelPRs } from "../../functions/sprint-calculator";
 import GenderToggle from "./components/GenderToggle";
+import { useT } from "$functions/i18n.ts";
 import "./sprint-tijden.scss";
+
+const pageTitle = { nl: "Sprint Tijden", en: "Sprint times" };
 
 const DEFAULT_RUNS: TrainingRun[] = [
   { id: 1, mode: "distance", distance: 100, duration: null, percentage: 85 },
@@ -99,7 +102,7 @@ function SprintTijden() {
 
   return (
     <div className="sprint-tijden-page">
-      <PageTitle title="Sprint Tijden" />
+      <PageTitle title={useT(pageTitle)} />
 
       <TrainingSchemaBuilder
         runs={trainingRuns}

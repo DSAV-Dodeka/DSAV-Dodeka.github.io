@@ -11,6 +11,7 @@ import {
 } from "$functions/backend.ts";
 import type { RegistrationStatus } from "$functions/backend.ts";
 import { useRegistrationStatus } from "$functions/query.ts";
+import { useT, signupStrings } from "$functions/i18n.ts";
 import PageTitle from "$components/PageTitle.tsx";
 import "./signup.css";
 
@@ -29,7 +30,7 @@ type SignupPhase =
 
 // --- Controller hook ---
 
-function useSignupController() {
+function useSignupController(s: typeof signupStrings.nl) {
   const navigate = useNavigate();
   const queryClient = useQueryClient();
   const [searchParams, setSearchParams] = useSearchParams();
@@ -93,9 +94,7 @@ function useSignupController() {
           );
           return { verified: false, expired: true };
         } catch {
-          throw new Error(
-            "Kon geen nieuwe verificatie-e-mail versturen. Neem contact op met het bestuur.",
-          );
+          throw new Error(s.couldNotResend);
         }
       }
       throw new Error(result.error);
@@ -145,7 +144,7 @@ function useSignupController() {
 
   const handleLookup = async () => {
     if (!lookupEmail || !lookupCode) {
-      setStatus("Vul zowel e-mail als code in");
+      setStatus(s.fillBoth);
       return;
     }
     setLoading(true);
@@ -159,7 +158,7 @@ function useSignupController() {
           code: lookupCode,
         });
       } else {
-        setStatus("Geen registratie gevonden met deze e-mail en code");
+        setStatus(s.notFoundMatch);
       }
     } catch (error) {
       setStatus(error instanceof Error ? error.message : String(error));
@@ -170,15 +169,15 @@ function useSignupController() {
 
   const handleCompleteSignup = async () => {
     if (!reg?.signup_token) {
-      setStatus("No signup token available");
+      setStatus(s.noSignupToken);
       return;
     }
     if (password !== confirmPassword) {
-      setStatus("Wachtwoorden komen niet overeen");
+      setStatus(s.passwordsMismatch);
       return;
     }
     if (password.length < 10) {
-      setStatus("Wachtwoord moet minimaal 10 tekens lang zijn");
+      setStatus(s.passwordTooShort);
       return;
     }
 
@@ -207,9 +206,7 @@ function useSignupController() {
             setVerificationCode("");
             signupFlow.current = new SignupFlow();
           } catch {
-            setStatus(
-              "Kon geen nieuwe verificatie-e-mail versturen. Neem contact op met het bestuur.",
-            );
+            setStatus(s.couldNotResend);
           }
           return;
         }
@@ -236,9 +233,9 @@ function useSignupController() {
       const result = await getToken("signup_verification", reg.email);
       if (result?.found) {
         setVerificationCode(result.code);
-        setStatus("Code loaded");
+        setStatus(s.codeLoaded);
       } else {
-        setStatus("No code found (check if email was sent)");
+        setStatus(s.noCodeFound);
       }
     } catch (error) {
       setStatus(error instanceof Error ? error.message : String(error));
@@ -273,19 +270,17 @@ function useSignupController() {
 // --- Component ---
 
 export default function Signup() {
-  const ctrl = useSignupController();
+  const s = useT(signupStrings);
+  const ctrl = useSignupController(s);
 
   switch (ctrl.phase.type) {
     case "lookup":
       return (
         <div className="signup-container">
-          <PageTitle title="Account activeren" />
+          <PageTitle title={s.pageTitle} />
           <div className="signup-card">
-            <h1>Account activeren</h1>
-            <p className="signup-intro">
-              Voer je e-mailadres en de verificatiecode uit de e-mail in om je
-              account te activeren.
-            </p>
+            <h1>{s.heading}</h1>
+            <p className="signup-intro">{s.intro}</p>
             <form
               className="signup-form"
               onSubmit={(e) => {
@@ -294,44 +289,43 @@ export default function Signup() {
               }}
             >
               <div className="signup-field">
-                <label htmlFor="lookupEmail">E-mailadres</label>
+                <label htmlFor="lookupEmail">{s.emailLabel}</label>
                 <input
                   id="lookupEmail"
                   type="email"
                   value={ctrl.lookupEmail}
                   onChange={(e) => ctrl.setLookupEmail(e.target.value)}
-                  placeholder="je@email.nl"
+                  placeholder={s.emailPlaceholder}
                   required
                   disabled={ctrl.loading}
                 />
               </div>
               <div className="signup-field">
-                <label htmlFor="lookupCode">Verificatiecode</label>
+                <label htmlFor="lookupCode">{s.codeLabel}</label>
                 <input
                   id="lookupCode"
                   type="text"
                   value={ctrl.lookupCode}
                   onChange={(e) => ctrl.setLookupCode(e.target.value)}
-                  placeholder="Code uit e-mail"
+                  placeholder={s.codePlaceholder}
                   required
                   disabled={ctrl.loading}
                 />
-                <small>De 8-cijferige code uit de bevestigingsmail</small>
+                <small>{s.codeHint}</small>
               </div>
               <button
                 type="submit"
                 className="signup-btn signup-btn-primary"
                 disabled={ctrl.loading}
               >
-                {ctrl.loading ? "Zoeken..." : "Doorgaan"}
+                {ctrl.loading ? s.searching : s.continue}
               </button>
             </form>
             {ctrl.status && (
               <div className="signup-status error">{ctrl.status}</div>
             )}
             <div className="signup-note">
-              <strong>Geen code ontvangen?</strong> Neem contact op met het
-              bestuur via{" "}
+              <strong>{s.noCodeReceived}</strong>{s.contactBoardVia}
               <a href="mailto:bestuur@dsavdodeka.nl">bestuur@dsavdodeka.nl</a>
             </div>
           </div>
@@ -341,12 +335,10 @@ export default function Signup() {
     case "loading":
       return (
         <div className="signup-container">
-          <PageTitle title="Account activeren" />
+          <PageTitle title={s.pageTitle} />
           <div className="signup-card">
-            <h1>Even geduld...</h1>
-            <p className="signup-intro">
-              Je registratiestatus wordt opgehaald.
-            </p>
+            <h1>{s.loading}</h1>
+            <p className="signup-intro">{s.statusLoading}</p>
           </div>
         </div>
       );
@@ -354,16 +346,15 @@ export default function Signup() {
     case "not-found":
       return (
         <div className="signup-container">
-          <PageTitle title="Account activeren" />
+          <PageTitle title={s.pageTitle} />
           <div className="signup-card">
-            <h1>Account activeren</h1>
+            <h1>{s.invalidLinkHeading}</h1>
             <div className="signup-error">
               <p>
-                <strong>Ongeldige registratielink</strong>
+                <strong>{s.invalidLinkIntro}</strong>
               </p>
               <p>
-                Deze registratielink is ongeldig of verlopen. Neem contact op
-                met het bestuur via{" "}
+                {s.invalidLinkBody}
                 <a href="mailto:bestuur@dsavdodeka.nl">
                   bestuur@dsavdodeka.nl
                 </a>
@@ -376,23 +367,20 @@ export default function Signup() {
     case "error":
       return (
         <div className="signup-container">
-          <PageTitle title="Account activeren" />
+          <PageTitle title={s.pageTitle} />
           <div className="signup-card">
-            <h1>Account activeren</h1>
+            <h1>{s.errorHeading}</h1>
             <div className="signup-error">
               <p>
-                <strong>Er ging iets mis</strong>
+                <strong>{s.errorIntro}</strong>
               </p>
-              <p>
-                Er is een probleem met de verbinding. Probeer het later opnieuw
-                of neem contact op met het bestuur.
-              </p>
+              <p>{s.errorBody}</p>
             </div>
             <button
               onClick={() => ctrl.retryStatus()}
               className="signup-btn signup-btn-primary"
             >
-              Opnieuw proberen
+              {s.retry}
             </button>
           </div>
         </div>
@@ -401,16 +389,14 @@ export default function Signup() {
     case "not-accepted":
       return (
         <div className="signup-container">
-          <PageTitle title="Account activeren" />
+          <PageTitle title={s.pageTitle} />
           <div className="signup-card">
-            <h1>Registratie in behandeling</h1>
+            <h1>{s.pendingHeading}</h1>
             <p className="signup-intro">
-              Je registratie voor <strong>{ctrl.phase.email}</strong> is
-              ontvangen maar nog niet goedgekeurd door het bestuur. Je ontvangt
-              een uitnodigingsmail zodra je bent geaccepteerd.
+              {s.pendingBodyBefore}<strong>{ctrl.phase.email}</strong>{s.pendingBodyAfter}
             </p>
             <div className="signup-note">
-              Vragen? Neem contact op via{" "}
+              {s.pendingQuestions}
               <a href="mailto:bestuur@dsavdodeka.nl">bestuur@dsavdodeka.nl</a>
             </div>
           </div>
@@ -420,16 +406,13 @@ export default function Signup() {
     case "creating-signup":
       return (
         <div className="signup-container">
-          <PageTitle title="Account activeren" />
+          <PageTitle title={s.pageTitle} />
           <div className="signup-card">
             {ctrl.phase.failed ? (
               <>
-                <h1>Verificatie-e-mail mislukt</h1>
+                <h1>{s.verificationFailedHeading}</h1>
                 <div className="signup-error">
-                  <p>
-                    Het versturen van de verificatie-e-mail is mislukt. Probeer
-                    het opnieuw of neem contact op met het bestuur.
-                  </p>
+                  <p>{s.verificationFailedBody}</p>
                 </div>
                 {ctrl.status && (
                   <div className="signup-status error">{ctrl.status}</div>
@@ -438,15 +421,14 @@ export default function Signup() {
                   onClick={() => ctrl.retryRenewal()}
                   className="signup-btn signup-btn-primary"
                 >
-                  Opnieuw proberen
+                  {s.retry}
                 </button>
               </>
             ) : (
               <>
-                <h1>Even geduld...</h1>
+                <h1>{s.loading}</h1>
                 <p className="signup-intro">
-                  We sturen je een verificatie-e-mail naar{" "}
-                  <strong>{ctrl.phase.email}</strong>.
+                  {s.verificationBeforeSend}<strong>{ctrl.phase.email}</strong>.
                 </p>
               </>
             )}
@@ -457,12 +439,10 @@ export default function Signup() {
     case "verifying":
       return (
         <div className="signup-container">
-          <PageTitle title="Account activeren" />
+          <PageTitle title={s.pageTitle} />
           <div className="signup-card">
-            <h1>E-mail verifi&#235;ren...</h1>
-            <p className="signup-intro">
-              Je e-mailadres wordt geverifieerd. Even geduld.
-            </p>
+            <h1>{s.verifying}</h1>
+            <p className="signup-intro">{s.verifyingBody}</p>
           </div>
         </div>
       );
@@ -470,19 +450,16 @@ export default function Signup() {
     case "complete":
       return (
         <div className="signup-container">
-          <PageTitle title="Account geactiveerd" />
+          <PageTitle title={s.completeTitle} />
           <div className="signup-card">
             <div className="signup-success-icon">&#10003;</div>
-            <h1>Account geactiveerd!</h1>
-            <p>
-              Je account is succesvol geactiveerd. Je bent nu ingelogd en kunt
-              gebruik maken van alle ledenfunctionaliteiten.
-            </p>
+            <h1>{s.completeHeading}</h1>
+            <p>{s.completeBody}</p>
             <button
               onClick={() => ctrl.navigate("/")}
               className="signup-btn signup-btn-primary"
             >
-              Naar de homepagina
+              {s.toHome}
             </button>
           </div>
         </div>
@@ -491,29 +468,23 @@ export default function Signup() {
     case "form":
       return (
         <div className="signup-container">
-          <PageTitle title="Account activeren" />
+          <PageTitle title={s.pageTitle} />
           <div className="signup-card">
-            <h1>Account activeren</h1>
+            <h1>{s.heading}</h1>
 
             {ctrl.phase.expired && (
               <div className="signup-status info">
-                Je verificatielink was verlopen. Er is een nieuwe
-                verificatie-e-mail verstuurd naar{" "}
-                <strong>{ctrl.phase.email}</strong>. Open de link in de nieuwe
-                e-mail, of voer de nieuwe code hieronder in.
+                {s.expiredNotice}<strong>{ctrl.phase.email}</strong>.
               </div>
             )}
 
             {!ctrl.phase.expired && ctrl.phase.emailVerified ? (
               <p className="signup-intro">
-                Je e-mailadres <strong>{ctrl.phase.email}</strong> is
-                geverifieerd. Kies een wachtwoord om je account te activeren.
+                {s.verifiedIntroBefore}<strong>{ctrl.phase.email}</strong>{s.verifiedIntroAfter}
               </p>
             ) : (
               <p className="signup-intro">
-                Voer de verificatiecode voor{" "}
-                <strong>{ctrl.phase.email}</strong> in en kies een wachtwoord om
-                je account te activeren.
+                {s.unverifiedIntroBefore}<strong>{ctrl.phase.email}</strong>{s.unverifiedIntroAfter}
               </p>
             )}
 
@@ -526,14 +497,14 @@ export default function Signup() {
             >
               {!ctrl.phase.emailVerified && (
                 <div className="signup-field">
-                  <label htmlFor="verificationCode">Verificatiecode</label>
+                  <label htmlFor="verificationCode">{s.verificationCodeLabel}</label>
                   <div className="signup-input-row">
                     <input
                       id="verificationCode"
                       type="text"
                       value={ctrl.verificationCode}
                       onChange={(e) => ctrl.setVerificationCode(e.target.value)}
-                      placeholder="Code uit e-mail"
+                      placeholder={s.verificationCodePlaceholder}
                       required
                       disabled={ctrl.loading}
                     />
@@ -544,37 +515,37 @@ export default function Signup() {
                         onClick={ctrl.handleLoadCode}
                         disabled={ctrl.loading}
                       >
-                        Load
+                        {s.load}
                       </button>
                     )}
                   </div>
-                  <small>De 8-cijferige code uit de bevestigingsmail</small>
+                  <small>{s.verificationCodeHint}</small>
                 </div>
               )}
 
               <div className="signup-field">
-                <label htmlFor="password">Wachtwoord</label>
+                <label htmlFor="password">{s.passwordLabel}</label>
                 <input
                   id="password"
                   type="password"
                   value={ctrl.password}
                   onChange={(e) => ctrl.setPassword(e.target.value)}
-                  placeholder="Kies een wachtwoord"
+                  placeholder={s.passwordPlaceholder}
                   required
                   disabled={ctrl.loading}
                   minLength={10}
                 />
-                <small>Minimaal 10 tekens</small>
+                <small>{s.passwordHint}</small>
               </div>
 
               <div className="signup-field">
-                <label htmlFor="confirmPassword">Bevestig wachtwoord</label>
+                <label htmlFor="confirmPassword">{s.confirmPasswordLabel}</label>
                 <input
                   id="confirmPassword"
                   type="password"
                   value={ctrl.confirmPassword}
                   onChange={(e) => ctrl.setConfirmPassword(e.target.value)}
-                  placeholder="Herhaal je wachtwoord"
+                  placeholder={s.confirmPasswordPlaceholder}
                   required
                   disabled={ctrl.loading}
                 />
@@ -585,7 +556,7 @@ export default function Signup() {
                 className="signup-btn signup-btn-primary"
                 disabled={ctrl.loading}
               >
-                {ctrl.loading ? "Bezig met activeren..." : "Account activeren"}
+                {ctrl.loading ? s.activatingBtn : s.activateBtn}
               </button>
             </form>
 

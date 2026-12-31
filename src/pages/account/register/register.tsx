@@ -15,6 +15,7 @@ import {
   isDemoMode,
   isDevMode,
 } from "./register-logic.ts";
+import { useT, registerStrings } from "$functions/i18n.ts";
 import "./register.css";
 import PageTitle from "$components/PageTitle.tsx";
 
@@ -92,26 +93,8 @@ const emptyInitialState: RegisterState = {
 const initialState: RegisterState =
   isDevMode || isDemoMode ? testInitialState : emptyInitialState;
 
-// let focus: boolean = false;
-
-// const handleFocus = (event: FocusEvent<HTMLInputElement>) => {
-//   if (!focus) {
-//     event.target.blur();
-//     event.target.type = "date";
-//     focus = true;
-//     clearTimeout(0);
-//     event.target.focus();
-//   }
-// };
-
-// const handleBlur = (event: FocusEvent<HTMLInputElement>) => {
-//   if (focus) {
-//     event.target.type = "text";
-//     focus = false;
-//   }
-// };
-
 export default function Registreer() {
+  const t = useT(registerStrings);
   const myStatus = useRef<HTMLDivElement>(null);
   const [state, dispatch] = useReducer(registerReducer, initialState);
   const [submitted, setSubmitted] = useState("");
@@ -126,9 +109,7 @@ export default function Registreer() {
   };
 
   const somethingWrong = () => {
-    setStatus(
-      "Er is iets misgegaan, controleer je gegevens, probeer het opnieuw. Werkt het nog steeds niet? Neem contact op met het bestuur via bestuur@dsavdodeka.nl of via onze sociale media accounts.",
-    );
+    setStatus(t.somethingWrong);
   };
 
   const formIsValid = () => {
@@ -190,17 +171,13 @@ export default function Registreer() {
   if (registered) {
     return (
       <div>
-        <PageTitle title="Registratie ontvangen" />
+        <PageTitle title={t.pageTitleDone} />
         <div className="registreerContainer">
           <div className="form register-confirmation">
-            <h2>Registratie ontvangen!</h2>
-            <p>
-              Je aanmelding is succesvol ontvangen. Het bestuur beoordeelt je
-              aanvraag en stuurt je een uitnodigingsmail zodra je bent
-              goedgekeurd. Dit duurt meestal enkele werkdagen.
-            </p>
+            <h2>{t.doneHeading}</h2>
+            <p>{t.doneBody}</p>
             <p className="register-confirmation-hint">
-              Vragen? Neem contact op via{" "}
+              {t.doneHint}
               <a href="mailto:bestuur@dsavdodeka.nl">bestuur@dsavdodeka.nl</a>
             </p>
           </div>
@@ -211,7 +188,7 @@ export default function Registreer() {
 
   return (
     <div>
-      <PageTitle title="Registreer" />
+      <PageTitle title={t.pageTitleForm} />
       <div className="registreerContainer">
           <form className="form" onSubmit={handleSubmit}>
             {isDemoMode && (
@@ -222,17 +199,15 @@ export default function Registreer() {
                     checked={voltaToggle}
                     onChange={handleVoltaToggle}
                   />
-                  <span>Volta inschrijving inschakelen</span>
+                  <span>{t.voltaLabel}</span>
                 </label>
                 <small className="volta-toggle-hint">
-                  {voltaToggle
-                    ? "Registratie wordt ook naar Volta verzonden"
-                    : "Demo modus: alleen backend registratie"}
+                  {voltaToggle ? t.voltaOn : t.voltaOff}
                 </small>
               </div>
             )}
             <div className={"dropdown"}>
-              <label>Taal/Language:</label>
+              <label>{t.language}</label>
               <select
                 id="language"
                 name="language"
@@ -248,7 +223,7 @@ export default function Registreer() {
               required
               id="firstname"
               type="text"
-              placeholder="Voornaam"
+              placeholder={t.firstName}
               name="firstname"
               value={state.firstname}
               onChange={handleFormChange}
@@ -257,7 +232,7 @@ export default function Registreer() {
               className={submitted}
               id="nameinfix"
               type="text"
-              placeholder="Tussenvoegsel"
+              placeholder={t.nameInfix}
               name="nameinfix"
               value={state.nameinfix}
               onChange={handleFormChange}
@@ -267,7 +242,7 @@ export default function Registreer() {
               required
               id="lastname"
               type="text"
-              placeholder="Achternaam"
+              placeholder={t.lastName}
               name="lastname"
               value={state.lastname}
               onChange={handleFormChange}
@@ -277,22 +252,22 @@ export default function Registreer() {
               required
               id="initials"
               type="text"
-              placeholder="Initialen"
+              placeholder={t.initials}
               name="initials"
               value={state.initials}
               onChange={handleFormChange}
             />
             <div className={"dropdown"}>
-              <label>Geslacht:</label>
+              <label>{t.gender}</label>
               <select
                 id="gender"
                 name="gender"
                 value={state.gender}
                 onChange={handleSelectChange}
               >
-                <option value="0">Man</option>
-                <option value="1">Vrouw</option>
-                <option value="2">Anders</option>
+                <option value="0">{t.genderMale}</option>
+                <option value="1">{t.genderFemale}</option>
+                <option value="2">{t.genderOther}</option>
               </select>
             </div>
             <input
@@ -300,7 +275,7 @@ export default function Registreer() {
               required
               id="email"
               type="text"
-              placeholder="E-mail"
+              placeholder={t.email}
               name="email"
               value={state.email}
               onChange={handleFormChange}
@@ -310,7 +285,7 @@ export default function Registreer() {
               required
               id="phone"
               type="text"
-              placeholder="Telefoonnummer"
+              placeholder={t.phone}
               name="phone"
               value={state.phone}
               onChange={handleFormChange}
@@ -321,7 +296,7 @@ export default function Registreer() {
                 required
                 id="zipcode"
                 type="text"
-                placeholder="Postcode"
+                placeholder={t.zipcode}
                 name="zipcode"
                 value={state.zipcode}
                 onChange={handleFormChange}
@@ -331,7 +306,7 @@ export default function Registreer() {
                 required
                 id="city"
                 type="text"
-                placeholder="Plaats"
+                placeholder={t.city}
                 name="city"
                 value={state.city}
                 onChange={handleFormChange}
@@ -341,7 +316,7 @@ export default function Registreer() {
                 required
                 id="address"
                 type="text"
-                placeholder="Straat"
+                placeholder={t.address}
                 name="address"
                 value={state.address}
                 onChange={handleFormChange}
@@ -351,44 +326,38 @@ export default function Registreer() {
                 required
                 id="house_number"
                 type="text"
-                placeholder="Huisnummer"
+                placeholder={t.houseNumber}
                 name="house_number"
                 value={state.house_number}
                 onChange={handleFormChange}
               />
-              <label>Geboortedatum:</label>
+              <label>{t.dateOfBirth}</label>
               <input
                 className={submitted}
                 required
                 id="date_of_birth"
                 type="date"
-                placeholder="Geboortedatum"
+                placeholder={t.dateOfBirth}
                 name="date_of_birth"
                 value={state.date_of_birth}
                 onChange={handleFormChange}
               />
             </div>
             <div className={"dropdown"}>
-              <label>Soort lidmaatschap:</label>
+              <label>{t.membershipLabel}</label>
               <select
                 id="plan"
                 name="plan"
                 value={state.plan}
                 onChange={handleSelectChange}
               >
-                <option value="Wedstrijdlid">
-                  Wedstrijdlid (€54,75 per kwartaal)
-                </option>
-                <option value="Recreantlid">
-                  Recreantlid (€48,00 per kwartaal)
-                </option>
-                <option value="Gastlid">Gastlid (€45,00 per kwartaal)</option>
+                <option value="Wedstrijdlid">{t.wedstrijdlid}</option>
+                <option value="Recreantlid">{t.recreantlid}</option>
+                <option value="Gastlid">{t.gastlid}</option>
               </select>
             </div>
             <div className="checkbox">
-              <label>
-                Automatische incasso en akkoord €5 registratiekosten
-              </label>
+              <label>{t.directDebitConsent}</label>
               <input
                 required
                 id="enable_incasso"
@@ -399,7 +368,7 @@ export default function Registreer() {
               />
             </div>
             <p className="register-bank-hint">
-              For non-dutch banks: please also send your BIC number to{" "}
+              {t.nonDutchBanksHint}
               <a href="mailto:bestuur@dsavdodeka.nl">
                 bestuur@dsavdodeka.nl
               </a>
@@ -409,7 +378,7 @@ export default function Registreer() {
               required
               id="iban"
               type="text"
-              placeholder="IBAN"
+              placeholder={t.iban}
               name="iban"
               value={state.iban}
               onChange={handleFormChange}
@@ -419,13 +388,13 @@ export default function Registreer() {
               required
               id="iban_name"
               type="text"
-              placeholder="Naam op rekening"
+              placeholder={t.ibanName}
               name="iban_name"
               value={state.iban_name}
               onChange={handleFormChange}
             />
             <div className="checkbox">
-              <label>Leden mogen mijn verjaardag en leeftijd zien</label>
+              <label>{t.birthdayShareLabel}</label>
               <input
                 className={submitted}
                 id="birthday_check"
@@ -436,32 +405,31 @@ export default function Registreer() {
               />
             </div>
             <div className={"dropdown"}>
-              <label>Ben je student?</label>
+              <label>{t.studentLabel}</label>
               <select
                 id="student"
                 name="student"
                 value={state.student}
                 onChange={handleSelectChange}
               >
-                <option value="ev-2-1">Nee</option>
-                <option value="ev-2-2">Ja, op een mbo</option>
-                <option value="ev-2-3">Ja, op een hbo</option>
-                <option value="ev-2-4">Ja, op een universiteit</option>
+                <option value="ev-2-1">{t.studentNo}</option>
+                <option value="ev-2-2">{t.studentMbo}</option>
+                <option value="ev-2-3">{t.studentHbo}</option>
+                <option value="ev-2-4">{t.studentUniversity}</option>
               </select>
             </div>
             <div className={"dropdown"}>
               <label>
-                Toestemming foto's?
+                {t.photosLabel}
                 <span className="info-tooltip">
-                  <span className="info-icon">i</span>
+                  <span className="info-icon">{t.photoTooltipInfo}</span>
                   <span className="info-tooltip-text">
-                    <strong>Externe media:</strong> sociale media, website, etc.
-                    Dit kan door externen worden bekeken.
+                    <strong>{t.photoTooltipExternal.split(":")[0]}:</strong>
+                    {t.photoTooltipExternal.slice(t.photoTooltipExternal.indexOf(":") + 1)}
                     <br />
                     <br />
-                    <strong>Interne media:</strong> jaarboek, nieuwsbrief,
-                    besloten Instagram, fotoalbums gedeeld binnen Dodeka. Hier
-                    hebben externen geen toegang tot.
+                    <strong>{t.photoTooltipInternal.split(":")[0]}:</strong>
+                    {t.photoTooltipInternal.slice(t.photoTooltipInternal.indexOf(":") + 1)}
                   </span>
                 </span>
               </label>
@@ -471,17 +439,11 @@ export default function Registreer() {
                 value={state.photos}
                 onChange={handleSelectChange}
               >
-                <option value="ev-1-1">
-                  Ja, voor interne en externe media
-                </option>
-                <option value="ev-1-3">Alles eerst vragen</option>
-                <option value="ev-1-4">
-                  Alleen groepsfoto's (voor interne en externe media)
-                </option>
-                <option value="ev-1-5">
-                  Voor interne media wel, externe media eerst vragen
-                </option>
-                <option value="ev-1-2">Nee, nooit</option>
+                <option value="ev-1-1">{t.photoYesAll}</option>
+                <option value="ev-1-3">{t.photoAskFirst}</option>
+                <option value="ev-1-4">{t.photoGroupOnly}</option>
+                <option value="ev-1-5">{t.photoInternalOk}</option>
+                <option value="ev-1-2">{t.photoNever}</option>
               </select>
             </div>
             <br />
@@ -492,25 +454,25 @@ export default function Registreer() {
               onClick={handleSubmitClick}
               type="submit"
             >
-              <span>Registreer</span>
+              <span>{t.submit}</span>
               <span className={"spinner" + (loading ? " spinning" : "")}></span>
             </button>
             <br />
             <p className="buttonText">
-              Door op registeer te klikken ga je akkoord met het eerder genoemde{" "}
+              {t.submitAgree}
               <a
                 href="https://dsavdodeka.nl/files/privacyverklaring_dodeka_jan23.pdf"
                 target="_blank"
                 rel="noreferrer"
                 className="privacy_link"
               >
-                privacybeleid
+                {t.privacyLink}
               </a>
             </p>
             <div ref={myStatus} id="status" className="formStatus">
               {status.length > 0 ? (
                 <span>
-                  <strong>Error:</strong> {status}
+                  <strong>{t.errorPrefix}</strong> {status}
                 </span>
               ) : (
                 ""

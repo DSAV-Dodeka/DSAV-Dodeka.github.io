@@ -8,9 +8,25 @@ import { Leaderboard, buildLeaderboard } from "./components/Leaderboard";
 import { formatTime } from "./utils";
 import type { Phase, TimesEntry } from "./utils";
 import timesDataFile from "../../content/KomkommerTijden.json";
+import { useT } from "$functions/i18n.ts";
 import "./komkommer.scss";
 
 const timesData = (timesDataFile as any).tijden as TimesEntry[];
+
+const komkommerStrings = {
+  nl: {
+    disclaimer: "De komkommer moet minimaal 28 cm zijn",
+    nameLabel: "Je naam",
+    namePlaceholder: "Vul je naam in",
+    you: "Jij",
+  },
+  en: {
+    disclaimer: "The cucumber must be at least 28 cm",
+    nameLabel: "Your name",
+    namePlaceholder: "Enter your name",
+    you: "You",
+  },
+};
 
 interface PreviousResult {
   tijd: number;
@@ -28,7 +44,8 @@ function Komkommer() {
   const [stopTimes, setStopTimes] = useState<number[]>([]);
   const [selectedTime, setSelectedTime] = useState<number | null>(null);
   const [previousResults, setPreviousResults] = useState<PreviousResult[]>([]);
-  const [userName, setUserName] = useState("Jij");
+  const ks = useT(komkommerStrings);
+  const [userName, setUserName] = useState(ks.you);
 
   const rafIdRef = useRef<number | null>(null);
   const startTimeRef = useRef<number | null>(null);
@@ -92,7 +109,7 @@ function Komkommer() {
     setSelectedTime(timeMs);
     setPreviousResults((prev) => [
       ...prev,
-      { tijd: timeMs, naam: userName || "Jij" },
+      { tijd: timeMs, naam: userName || ks.you },
     ]);
     setPhase("leaderboard");
   }, [userName]);
@@ -115,19 +132,19 @@ function Komkommer() {
       <div className="komkommer-content">
         <PageTitle title=".ComCommerTimer" />
         <div className="disclaimer-banner">
-          De komkommer moet minimaal 28 cm zijn
+          {ks.disclaimer}
         </div>
 
         {phase === "idle" && (
           <div className="name-input">
-            <label htmlFor="userName" className="name-input__label">Je naam</label>
+            <label htmlFor="userName" className="name-input__label">{ks.nameLabel}</label>
             <input
               id="userName"
               type="text"
               className="name-input__field"
               value={userName}
               onChange={(e) => setUserName(e.target.value)}
-              placeholder="Vul je naam in"
+              placeholder={ks.namePlaceholder}
             />
           </div>
         )}
@@ -152,7 +169,7 @@ function Komkommer() {
         )}
 
         {phase === "leaderboard" && selectedTime !== null && (
-          <Leaderboard userTime={selectedTime} userName={userName || "Jij"} />
+          <Leaderboard userTime={selectedTime} userName={userName || ks.you} />
         )}
 
         {phase === "leaderboard" && (
@@ -167,7 +184,7 @@ function Komkommer() {
 
         {phase === "leaderboard" && previousResults.length > 1 && (
           <div className="previous-times">
-            <h3 className="previous-times__heading">Eerdere tijden</h3>
+            <h3 className="previous-times__heading">{useT({ nl: { h: "Eerdere tijden" }, en: { h: "Previous times" } }).h}</h3>
             <ol className="previous-times__list">
               {previousResults.slice(0, -1).map((result, i) => (
                 <li key={i} className="previous-times__item">

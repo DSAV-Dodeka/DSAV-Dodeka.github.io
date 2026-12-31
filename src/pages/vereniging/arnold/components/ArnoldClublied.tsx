@@ -1,12 +1,19 @@
+import { useT } from "$functions/i18n.ts";
 import "./ArnoldClublied.scss";
 
+const heading = {
+    nl: "Aardvarken - Clublied D.S.A.V. Dodeka",
+    en: "Aardvarken — D.S.A.V. Dodeka club song (lyrics in Dutch)",
+};
+
 function ArnoldClublied() {
+    const h = useT(heading);
     return(
         <div className="arnoldClublied">
             <iframe className="clubliedVideo" src="https://www.youtube.com/embed/jLPQCp_OC8w?loop=1&playlist=jLPQCp_OC8w" title="YouTube video player" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
                     allowFullScreen></iframe>
             <div className="clubliedLyrics">
-                <h2>Aardvarken - Clublied D.S.A.V. Dodeka</h2>
+                <h2>{h}</h2>
                 <br/>
                 <p>
                     [Eerste couplet]<br/>

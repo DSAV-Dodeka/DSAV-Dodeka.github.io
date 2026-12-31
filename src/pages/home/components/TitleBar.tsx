@@ -1,4 +1,5 @@
-import { Link } from "react-router";
+import LocaleLink from "$components/LocaleLink";
+import { useT, homeStrings } from "$functions/i18n.ts";
 import "./TitleBar.scss";
 import D from "../../../images/groteD.svg?react";
 import Sneeuw from "../../../images/home/zand.svg?react"; //zomerthema: zand, winterthema: blad
@@ -6,6 +7,7 @@ import titlebar from "$images/home/titlebar.webp";
 import { SEASON_THEME_ENABLED } from "../season";
 
 function TitleBar() {
+  const s = useT(homeStrings);
   return (
     <div id="home_title_container">
       <div id="home_title_left">
@@ -26,12 +28,12 @@ function TitleBar() {
       <div id="home_title_right_over">
         <div id="home_title_right_pos">
           <h1 id="home_title_right_text">
-            Dé Delftse Studenten <br />
-            Atletiek Vereniging!
+            {s.titleLine1} <br />
+            {s.titleLine2}
           </h1>
-          <Link to="/word_lid">
-            <button id="home_title_right_button">Train 3x gratis mee!</button>
-          </Link>
+          <LocaleLink to="/word_lid">
+            <button id="home_title_right_button">{s.titleCta}</button>
+          </LocaleLink>
           <D id="home_title_d"></D>
         </div>
       </div>

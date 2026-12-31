@@ -4,10 +4,11 @@ import {
 } from "react-router";
 import Item from "./Item";
 import SubMenuItem from "./SubMenuItem";
+import { stripLocale } from "$functions/i18n.ts";
 import "./MobileDropdown.scss";
 
 function MobileDropdown(props: { name: string; path: string; items: { name: string; path: string }[]; onClick: () => void }) {
-    const location = useLocation().pathname;
+    const location = stripLocale(useLocation().pathname);
     const [active, setActive] = useState(false);
 
     return (

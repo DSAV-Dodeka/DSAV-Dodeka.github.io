@@ -1,16 +1,30 @@
-import {
-  useLocation, Link
-} from "react-router";
-import "./Item.scss"
+import { useLocation } from "react-router";
+import LocaleLink from "$components/LocaleLink";
+import { stripLocale } from "$functions/i18n.ts";
+import "./Item.scss";
 
 function Item(props: { name: string; path: string; onClick?: () => void }) {
-  const location = useLocation().pathname;
+  const location = stripLocale(useLocation().pathname);
 
   return (
     <div id="navItem" onClick={props.onClick}>
-      <Link to={props.path} className={"itemNav" + (props.path in ["/vereniging", "/contact"] ? (location.includes(props.path) ? " navItemActive" : " navItemNormal") : (location === props.path ? " navItemActive" : " navItemNormal"))}>{props.name}</Link>
+      <LocaleLink
+        to={props.path}
+        className={
+          "itemNav" +
+          (props.path in ["/vereniging", "/contact"]
+            ? location.includes(props.path)
+              ? " navItemActive"
+              : " navItemNormal"
+            : location === props.path
+              ? " navItemActive"
+              : " navItemNormal")
+        }
+      >
+        {props.name}
+      </LocaleLink>
     </div>
-  )
+  );
 }
 
 export default Item;
