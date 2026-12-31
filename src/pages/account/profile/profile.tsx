@@ -1,15 +1,14 @@
 import { useState } from "react";
-import { useNavigate } from "react-router";
 import { useQueryClient } from "@tanstack/react-query";
 import { useSessionInfo } from "$functions/query.ts";
-import { useT, profileStrings } from "$functions/i18n.ts";
+import { useT, profileStrings, useLocaleNavigate } from "$functions/i18n.ts";
 import LocaleLink from "$components/LocaleLink";
 import * as api from "$functions/backend.ts";
 import PageTitle from "$components/PageTitle.tsx";
 import "./profile.css";
 
 export default function Profile() {
-  const navigate = useNavigate();
+  const navigate = useLocaleNavigate();
   const queryClient = useQueryClient();
   const { data: session, isLoading } = useSessionInfo();
   const profileT = useT(profileStrings);

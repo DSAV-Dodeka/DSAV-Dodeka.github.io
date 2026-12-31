@@ -1,9 +1,9 @@
 import { useState } from "react";
 import { SessionInfo, useSessionInfo } from "$functions/query";
 import { useQueryClient } from "@tanstack/react-query";
-import { useNavigate } from "react-router";
 import LocaleLink from "$components/LocaleLink";
 import { login } from "$functions/flows/login.ts";
+import { useLocaleNavigate } from "$functions/i18n.ts";
 import PageTitle from "$components/PageTitle.tsx";
 import "./login.css";
 
@@ -26,7 +26,7 @@ function computeState(
 
 export default function Login() {
   const queryClient = useQueryClient();
-  const navigate = useNavigate();
+  const navigate = useLocaleNavigate();
   const [pressedLogin, setPressedLogin] = useState(false);
   const [status, setStatus] = useState("");
 

@@ -1,17 +1,18 @@
 import { useState, useRef } from "react";
-import { useNavigate, useSearchParams } from "react-router";
+import { useSearchParams } from "react-router";
 import { useQueryClient } from "@tanstack/react-query";
 import {
   requestPasswordReset,
   PasswordResetFlow,
 } from "$functions/flows/password-reset.ts";
 import { useSessionInfo } from "$functions/query.ts";
+import { useLocaleNavigate } from "$functions/i18n.ts";
 import * as api from "$functions/backend.ts";
 import PageTitle from "$components/PageTitle.tsx";
 import "./password-reset.css";
 
 export default function PasswordReset() {
-  const navigate = useNavigate();
+  const navigate = useLocaleNavigate();
   const queryClient = useQueryClient();
   const [searchParams] = useSearchParams();
   const token = searchParams.get("token");

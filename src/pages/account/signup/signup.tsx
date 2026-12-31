@@ -1,5 +1,5 @@
 import { useState, useRef } from "react";
-import { useNavigate, useSearchParams } from "react-router";
+import { useSearchParams } from "react-router";
 import { useQueryClient, useQuery } from "@tanstack/react-query";
 import { SignupFlow } from "$functions/flows/signup.ts";
 import {
@@ -11,7 +11,7 @@ import {
 } from "$functions/backend.ts";
 import type { RegistrationStatus } from "$functions/backend.ts";
 import { useRegistrationStatus } from "$functions/query.ts";
-import { useT, signupStrings } from "$functions/i18n.ts";
+import { useT, signupStrings, useLocaleNavigate } from "$functions/i18n.ts";
 import PageTitle from "$components/PageTitle.tsx";
 import "./signup.css";
 
@@ -31,7 +31,7 @@ type SignupPhase =
 // --- Controller hook ---
 
 function useSignupController(s: typeof signupStrings.nl) {
-  const navigate = useNavigate();
+  const navigate = useLocaleNavigate();
   const queryClient = useQueryClient();
   const [searchParams, setSearchParams] = useSearchParams();
   const registrationId = searchParams.get("registration_id");

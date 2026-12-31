@@ -1,4 +1,4 @@
-import { useLocation } from "react-router";
+import { useLocation, useNavigate, type NavigateOptions, type To } from "react-router";
 
 export type Locale = "nl" | "en";
 
@@ -46,6 +46,27 @@ export function t<T>(entry: Translations<T>, locale: Locale): T {
 
 export function useContent<T>(nl: T, en: T): T {
   return useLocale() === "en" ? en : nl;
+}
+
+/**
+ * Locale-aware navigate. Absolute paths (`/foo`) get the `/en` prefix on the
+ * English locale; everything else (relative paths, numeric delta, non-string
+ * `To` objects) passes through unchanged.
+ */
+export function useLocaleNavigate() {
+  const navigate = useNavigate();
+  const locale = useLocale();
+  return (to: To | number, options?: NavigateOptions) => {
+    if (typeof to === "number") {
+      navigate(to);
+      return;
+    }
+    if (typeof to === "string") {
+      navigate(withLocale(to, locale), options);
+      return;
+    }
+    navigate(to, options);
+  };
 }
 
 export const htmlStrings: Translations<{
