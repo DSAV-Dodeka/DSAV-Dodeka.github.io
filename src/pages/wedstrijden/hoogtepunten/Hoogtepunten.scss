@@ -1,1 +1,24 @@
 @use "../../../variables";
+
+// Zelfde knop als op de nieuwspagina (.nieuwsberichten3 in Nieuws.scss).
+.hoogtepunten_laad_meer_container {
+    text-align: center;
+}
+
+.hoogtepunten_laad_meer {
+    cursor: pointer;
+    background-color: variables.$dodeka_rood;
+    border: none;
+    color: white;
+    font-size: variables.$font_medium;
+    line-height: variables.$line_height_medium;
+    font-weight: 700;
+    border-radius: 0.75rem;
+    padding: 0.5rem 1rem;
+    margin-bottom: 1rem;
+    @include variables.respond(computerscherm) {
+        padding-top: 1rem;
+        padding-bottom: 1rem;
+        margin-bottom: 3rem;
+    }
+}

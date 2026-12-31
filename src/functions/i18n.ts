@@ -600,9 +600,9 @@ export const registerStrings: Translations<{
     houseNumber: "Huisnummer",
     dateOfBirth: "Geboortedatum:",
     membershipLabel: "Soort lidmaatschap:",
-    wedstrijdlid: "Wedstrijdlid (€54,75 per kwartaal)",
-    recreantlid: "Recreantlid (€48,00 per kwartaal)",
-    gastlid: "Gastlid (€45,00 per kwartaal)",
+    wedstrijdlid: "Wedstrijdlid (€56,00 per kwartaal)",
+    recreantlid: "Recreantlid (€49,00 per kwartaal)",
+    gastlid: "Gastlid (€46,00 per kwartaal)",
     directDebitConsent: "Automatische incasso en akkoord €5 registratiekosten",
     nonDutchBanksHint:
       "For non-dutch banks: please also send your BIC number to ",
@@ -661,9 +661,9 @@ export const registerStrings: Translations<{
     houseNumber: "House number",
     dateOfBirth: "Date of birth:",
     membershipLabel: "Membership type:",
-    wedstrijdlid: "Competitive member (€54.75 per quarter)",
-    recreantlid: "Recreational member (€48.00 per quarter)",
-    gastlid: "Guest member (€45.00 per quarter)",
+    wedstrijdlid: "Competitive member (€56.00 per quarter)",
+    recreantlid: "Recreational member (€49.00 per quarter)",
+    gastlid: "Guest member (€46.00 per quarter)",
     directDebitConsent:
       "Automatic direct debit and agreement to €5 registration fee",
     nonDutchBanksHint:

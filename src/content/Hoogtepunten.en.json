@@ -1,8 +1,34 @@
 {
     "wedstrijden": [
         {
+            "wedstrijd": "NSK Road 2026",
+            "foto": "nsk_weg_2026.webp",
+            "prijzen": [
+                { "naam": "Piotr Trzebinski", "plaats": 2, "afstand": "5 kilometres" },
+                { "naam": "Jules Dupont", "plaats": 3, "afstand": "10 kilometres" },
+                { "naam": "Alice Senesi", "plaats": 1, "afstand": "10 kilometres" }
+            ],
+            "prestaties": [
+                "Personal bests rained down (the course was a touch short)",
+                "We earned 12 points for the ZeuS trophy.",
+                "Kyllian once again ran both distances this year"
+            ]
+        },
+        {
+            "wedstrijd": "NSK Teams 2026",
+            "foto": "nsk_teams_2026.webp",
+            "prijzen": [
+                { "naam": "Team Dodeka", "plaats": 1, "afstand": "Women" }
+            ],
+            "prestaties": [
+                "We won the women's event so unexpectedly that nobody heard the announcer",
+                "In total 12 women and 2×12 men competed for Dodeka",
+                "Julia scored 29 points, nearly the maximum possible (30)"
+            ]
+        },
+        {
             "wedstrijd": "NSK Track 2026",
-            "foto": "nsk_baan_2026.jpg",
+            "foto": "nsk_baan_2026.webp",
             "prijzen": [
                 { "naam": "Tijmen Hoedjes", "plaats": 2, "afstand": "800m" },
                 { "naam": "Stein Glastra", "plaats": 3, "afstand": "800m" },

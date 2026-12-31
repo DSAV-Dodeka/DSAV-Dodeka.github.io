@@ -4,12 +4,14 @@
             "naam": ".ComCom",
             "info": "The .ComCom is the committee that has built this website over the past years and still maintains it. Without us this website wouldn't exist, and all the other committees couldn't even stand here. We continue to expand the website, and now that the login system is working we're getting to work this year on building a sign-up system for all trainings, drinks and activities. We also keep you up to date on all news and meets we organise. If you find a bug or have a nice idea, speak to one of the committee members or send an email to content.comcom@dsavdodeka.nl.",
             "leden": [
-                { "naam": "Tijmen", "functie": "Chair", "foto": "tijmen" },
-                { "naam": "Jefry", "functie": "Senior Backend Developer", "foto": "jefry" },
-                { "naam": "Mei Chang", "functie": "Junior Backend Developer", "foto": "meichang" },
-                { "naam": "Anne-Wil", "functie": "Junior Frontend Developer", "foto": "annewil" },
-                { "naam": "Ymme", "functie": "Junior Frontend Developer", "foto": "ymme" },
-                { "naam": "Xylander", "functie": "QomQommer", "foto": "xylander" }
+                { "naam": "Mei Chang", "functie": "Chair", "foto": "meichang" },
+                { "naam": "Jefry", "functie": "AI Engineer", "foto": "jefry" },
+                { "naam": "Katharina", "functie": "Senior Backend Developer", "foto": "placeholder" },
+                { "naam": "Tijmen", "functie": "Senior Frontend Developer", "foto": "tijmen" },
+                { "naam": "Anne-Wil", "functie": "Medior Frontend Developer", "foto": "annewil" },
+                { "naam": "Ymme", "functie": "Senior Frontend Developer", "foto": "ymme" },
+                { "naam": "Xylander", "functie": "Junior Frontend Developer", "foto": "xylander" },
+                { "naam": "Kyllian", "functie": "QomQommer", "foto": "placeholder" }
             ],
             "fotos": "comcom"
         },
@@ -17,12 +19,12 @@
             "naam": "BarCo",
             "info": "The BarCo is the most important committee within Dodeka. Within this club we make sure our athletes don't get too sporty, so the vibe stays a bit laid-back. Every Wednesday you can come to us for a cold drink and a warm plate of food. We also host a themed social every so often and encourage everyone to get to know new people! As a BarCo member you can turn any silly idea into a fun social, and you'll easily get to know people within the club. 12 big kisses from the BarCo.",
             "leden": [
-                { "naam": "Vera", "functie": "Chair", "foto": "Vera" },
-                { "naam": "Melisa", "functie": "Secretary", "foto": "Melisa" },
-                { "naam": "Jan", "functie": "Treasurer", "foto": "Jan" },
-                { "naam": "Sanne", "functie": "Commissioner Food", "foto": "Sanne" },
-                { "naam": "Itse", "functie": "Commissioner Promo", "foto": "Itse" },
-                { "naam": "Xylander", "functie": "QQ", "foto": "Xylander" }
+                { "naam": "Jacco", "functie": "Chair", "foto": "placeholder" },
+                { "naam": "Roy", "functie": "Secretary", "foto": "placeholder" },
+                { "naam": "Bas", "functie": "Treasurer", "foto": "placeholder" },
+                { "naam": "Youri", "functie": "Commissioner Food", "foto": "placeholder" },
+                { "naam": "Dusan", "functie": "Commissioner Promo", "foto": "placeholder" },
+                { "naam": "Tim P", "functie": "QQ", "foto": "placeholder" }
             ],
             "fotos": "barco"
         },
@@ -30,12 +32,11 @@
             "naam": "BatCie",
             "info": "As BatCie we organise the epic Batavierenrace for the mega-cosy Dodeka team. The Bata takes place on 23–25 April 2027 in the east of the country (around Nijmegen and Enschede). During this amazing weekend you can combine running and partying, which is super cool. With a team of 25 people you run a total distance of 175 kilometres in relay form. Our team is about performance, but even more about having a good time. Because you sleep in tents together, it's very cosy and you meet people from all over the country. In short: a top weekend! For reach-outs we're approachable at trainings and reachable by fax at 121212.",
             "leden": [
-                { "naam": "Luc", "functie": "Chair", "foto": "Luc" },
-                { "naam": "Mark", "functie": "Secretary", "foto": "Mark" },
-                { "naam": "Roy", "functie": "Treasurer", "foto": "Roy" },
-                { "naam": "Stan", "functie": "Commissioner Logistics", "foto": "Stan" },
-                { "naam": "Annejet", "functie": "Commissioner Promo", "foto": "Annejet" },
-                { "naam": "Lou", "functie": "QQ", "foto": "Lou" }
+                { "naam": "Owyn", "functie": "Chair", "foto": "placeholder" },
+                { "naam": "Candela", "functie": "Secretary", "foto": "placeholder" },
+                { "naam": "Sander", "functie": "Treasurer", "foto": "placeholder" },
+                { "naam": "Lars", "functie": "Commissioner Logistics", "foto": "placeholder" },
+                { "naam": "Kyllian", "functie": "QQ", "foto": "placeholder" }
             ],
             "fotos": "batcie"
         },
@@ -43,13 +44,12 @@
             "naam": "Dies",
             "info": "The Dies committee makes sure Dodeka's eighth birthday is one to never forget. We feel honoured that during the Dies week we may help Arnold be not just an aardvark but also a party animal!",
             "leden": [
-                { "naam": "Sacha", "functie": "Chair", "foto": "Sacha" },
-                { "naam": "Annemijn", "functie": "Secretary", "foto": "Annemijn" },
-                { "naam": "Melle", "functie": "Treasurer", "foto": "Melle" },
-                { "naam": "Kyllian", "functie": "Commissioner Logie", "foto": "Kyllian" },
-                { "naam": "Dagmar", "functie": "Commissioner Stiek", "foto": "Dagmar" },
-                { "naam": "Line", "functie": "Commissioner Promo", "foto": "Line" },
-                { "naam": "Merel", "functie": "QQ", "foto": "Merel" }
+                { "naam": "Mei Chang", "functie": "Chair", "foto": "placeholder" },
+                { "naam": "Nadine", "functie": "Secretary", "foto": "placeholder" },
+                { "naam": "Jasmijn", "functie": "Treasurer", "foto": "placeholder" },
+                { "naam": "Joni", "functie": "Commissioner Logistics", "foto": "placeholder" },
+                { "naam": "Mare", "functie": "Commissioner Promo", "foto": "placeholder" },
+                { "naam": "Wyna", "functie": "QQ", "foto": "placeholder" }
             ],
             "fotos": "dies"
         },
@@ -57,13 +57,12 @@
             "naam": "FOCUS",
             "info": "Our committee makes sure that all the beautiful things that happen at the club are captured as well as possible in photos and videos. We're also responsible for Dodeka's promotion. We do this with posters, stickers and photos on various social media, so follow us and you may see yourself back on the Instagram account!",
             "leden": [
-                { "naam": "Jasmijn", "functie": "Chair", "foto": "placeholder" },
-                { "naam": "Sander", "functie": "Secretary", "foto": "placeholder" },
-                { "naam": "Owyn", "functie": "Commissioner Beer", "foto": "placeholder" },
-                { "naam": "Christiaan", "functie": "Commissioner Bil", "foto": "placeholder" },
-                { "naam": "Anne D", "functie": "Commissioner Vies", "foto": "placeholder" },
-                { "naam": "Ilse", "functie": "Commissioner Kont", "foto": "placeholder" },
-                { "naam": "Anne H", "functie": "QQ", "foto": "placeholder" }
+                { "naam": "Itse", "functie": "Chair", "foto": "placeholder" },
+                { "naam": "Fridde", "functie": "Secretary", "foto": "placeholder" },
+                { "naam": "Sanne", "functie": "Commissioner Visuals", "foto": "placeholder" },
+                { "naam": "Egill", "functie": "Commissioner Admin", "foto": "placeholder" },
+                { "naam": "Ruben", "functie": "Commissioner Content", "foto": "placeholder" },
+                { "naam": "Ivar", "functie": "QQ", "foto": "placeholder" }
             ],
             "fotos": "focus"
         },
@@ -107,15 +106,14 @@
             "naam": "RedaXII",
             "info": "The RedaXII writes and publishes the newsletters and the yearbook. For this we gather pieces and photos so that members stay informed about what has happened over the past period. On top of that there is a yearbook at the end of the year for anyone who wants it, as a summary and memory of what will surely again be a great year at the club. Do you have a good idea or a fun story for the newsletter or the yearbook? Don't hesitate to speak to one of the RedaXII members or email redaxii@dsavdodeka.nl. If you have a nice quote from someone, you can send it to Kyllian.",
             "leden": [
-                { "naam": "Aron", "functie": "Chair", "foto": "aron" },
-                { "naam": "Sanne", "functie": "Secretary", "foto": "placeholder" },
-                { "naam": "Kyllian", "functie": "Commissioner Content", "foto": "kyllian" },
-                { "naam": "Stefan", "functie": "Commissioner Flexible", "foto": "placeholder" },
-                { "naam": "Eefje", "functie": "Commissioner Design", "foto": "placeholder" },
-                { "naam": "Hannah", "functie": "Commissioner Design", "foto": "placeholder" },
-                { "naam": "Rens", "functie": "Commissioner Design", "foto": "placeholder" },
-                { "naam": "Roman", "functie": "Commissioner Design", "foto": "placeholder" },
-                { "naam": "Merel", "functie": "QQ", "foto": "placeholder" }
+                { "naam": "Aron", "functie": "Chair", "foto": "placeholder" },
+                { "naam": "Anne", "functie": "Secretary/Treasurer", "foto": "placeholder" },
+                { "naam": "Annemijn", "functie": "Commissioner Content", "foto": "placeholder" },
+                { "naam": "Line", "functie": "Commissioner Flexible", "foto": "placeholder" },
+                { "naam": "Joris", "functie": "Commissioner Design", "foto": "placeholder" },
+                { "naam": "Vincent", "functie": "Commissioner Design", "foto": "placeholder" },
+                { "naam": "Nienke", "functie": "Commissioner Design", "foto": "placeholder" },
+                { "naam": "Wyna", "functie": "QQ", "foto": "placeholder" }
             ],
             "fotos": "redaxii"
         },
@@ -123,12 +121,12 @@
             "naam": "SAX",
             "info": "Yoooo! We are the SAX! We will be organising fantastic SAXivities for the coolest Dodekaëders this year. With the SAX we think up SAXivities, plan them in, and of course execute the plans on the day itself. Each year many different SAXivities are organised, for instance a Sintenkerstennieuw dinner, a house race and various kinds of outings. At the Sinterkerstennieuw dinner, the first SAXivity we will organise, everyone can show off their cooking skills (and drink lots of wine). At every drinks a Saxbax is pulled, and you'll recognise us (or join us): 'SAX SAX SAX PULLS A BAX!' At the SAX, enthusiasm and creativity come together in organising the SAXivities, and it's always fun!",
             "leden": [
-                { "naam": "Ivar", "functie": "Chair", "foto": "Ivar" },
-                { "naam": "Bea", "functie": "Secretary", "foto": "Bea" },
-                { "naam": "Jasmijn", "functie": "Treasurer", "foto": "Jasmijn" },
-                { "naam": "Joris", "functie": "Commissioner Deer Hunter", "foto": "Joris" },
-                { "naam": "Anthony", "functie": "Commissioner Drunk Uncle", "foto": "Anthony" },
-                { "naam": "Lou", "functie": "QQ", "foto": "Lou" }
+                { "naam": "Hannah", "functie": "Chair", "foto": "placeholder" },
+                { "naam": "Youri", "functie": "Secretary", "foto": "placeholder" },
+                { "naam": "Roman", "functie": "Treasurer", "foto": "placeholder" },
+                { "naam": "Eefje", "functie": "Commissioner Prominent", "foto": "placeholder" },
+                { "naam": "Geert", "functie": "Commissioner Brainstorm", "foto": "placeholder" },
+                { "naam": "Chiem", "functie": "Qommissaris Qommissaris", "foto": "placeholder" }
             ],
             "fotos": "sax"
         },
@@ -163,12 +161,13 @@
             "naam": "Sunrice",
             "info": "As SunRice we organise the most epic summer trip for Dodeka. Since the heavy study year is finally over by then, we want to reward our members with a wonderful holiday. We take care of fun activities on the trip, a cool location, and on top of that we make sure the trip runs smoothly and stress-free. As proud members of Dodeka we are of course fans of a sporty trip, so that certainly won't be missing. In short: a perfect trip! See you there. Kisses, the SunRice!",
             "leden": [
-                { "naam": "Chiem", "functie": "Chair", "foto": "Chiem" },
-                { "naam": "Julius", "functie": "Secretary", "foto": "Julius" },
-                { "naam": "Anna", "functie": "Treasurer", "foto": "Anna" },
-                { "naam": "Maaike", "functie": "Commissioner Activities", "foto": "Maaike" },
-                { "naam": "Eric", "functie": "Commissioner Logistics", "foto": "Eric" },
-                { "naam": "Sven", "functie": "QQ", "foto": "Sven" }
+                { "naam": "Ivar", "functie": "Chair", "foto": "placeholder" },
+                { "naam": "Joris", "functie": "Chair", "foto": "placeholder" },
+                { "naam": "Christiaan", "functie": "Secretary", "foto": "placeholder" },
+                { "naam": "Aron", "functie": "Treasurer", "foto": "placeholder" },
+                { "naam": "Julia", "functie": "Commissioner Activities", "foto": "placeholder" },
+                { "naam": "Rob", "functie": "Commissioner Logistics", "foto": "placeholder" },
+                { "naam": "Tim P", "functie": "QQ", "foto": "placeholder" }
             ],
             "fotos": "sunrice"
         },
@@ -230,7 +229,7 @@
                 { "naam": "Anne", "functie": "Secretary/QQ", "foto": "placeholder" },
                 { "naam": "Stan", "functie": "Treasurer", "foto": "placeholder" },
                 { "naam": "Kyllian", "functie": "Commissioner Race", "foto": "placeholder" },
-                { "naam": "Tijmen", "functie": "QQ/secretary", "foto": "placeholder" }
+                { "naam": "Tijmen", "functie": "QQ/Secretary", "foto": "placeholder" }
             ],
             "fotos": "trap"
         }

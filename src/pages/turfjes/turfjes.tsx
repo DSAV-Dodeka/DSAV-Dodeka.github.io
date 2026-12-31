@@ -548,6 +548,14 @@ function Turfjes() {
             <li>Braveren op een andere commissie tijdens een vergadering</li>
             <li>ToDo niet af voor de volgende vergadering</li>
             <li>Grapjes maken over 6/7</li>
+            <li>Geen turfjes hebben</li>
+            <li>Zelfhype</li>
+            <li>Direct op main committen</li>
+          </ul> 
+            <h3 className="turfjes-regels__title">Turfje wegwerken</h3>
+              <ul className="turfjes-regels__list">
+            <li>Komkommer adt: <strong>-3 turfjes</strong></li>
+            <li>.Comcomsmopolitan met alcohol of extra citroensap: <strong>-2 turfjes</strong></li>
           </ul>
         </div>
       )}

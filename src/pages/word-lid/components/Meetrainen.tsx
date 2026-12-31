@@ -8,8 +8,11 @@ import wordlid from "$images/word_lid/wordLid.webp";
 const strings = {
   nl: {
     header: "Proeftrainen en inschrijven",
-    body:
-      "Bij D.S.A.V. Dodeka krijg je het hele jaar door de mogelijkheid om drie keer gratis te komen proeftrainen. Zo kun je de sfeer proeven en erachter komen of atletiek iets voor jou is. Lijkt het je leuk om een keer mee te trainen? Geef je dan op via de mail of via een DM op Instagram. Heb je na de proeftrainingen de smaak te pakken en wil je lid worden? Schrijf je dan in via de onderstaande knop:",
+    bodyBefore:
+      "Bij D.S.A.V. Dodeka krijg je het hele jaar door de mogelijkheid om drie keer gratis te komen ",
+    bodyLink: "proeftrainen",
+    bodyAfter:
+      ". Zo kun je de sfeer proeven en erachter komen of atletiek iets voor jou is. Lijkt het je leuk om een keer mee te trainen? Geef je dan op via de mail of via een DM op Instagram. Heb je na de proeftrainingen de smaak te pakken en wil je lid worden? Schrijf je dan in via de onderstaande knop:",
     signupButton: "Inschrijven",
     deregisterBefore:
       "Wil je je uitschrijven bij D.S.A.V. Dodeka? Stuur dan uiterlijk 4 weken voor het einde van het kwartaal een mailtje naar ",
@@ -21,8 +24,11 @@ const strings = {
   },
   en: {
     header: "Trial trainings and signing up",
-    body:
-      "At D.S.A.V. Dodeka you can come for three free trial trainings any time of year. That way you get a feel for the atmosphere and find out whether athletics is for you. Would you like to join a training session? Sign up via email or a DM on Instagram. If you've got the taste for it after the trial sessions and want to become a member, sign up using the button below:",
+    bodyBefore:
+      "At D.S.A.V. Dodeka you can come for three free ",
+    bodyLink: "trial trainings",
+    bodyAfter:
+      " any time of year. That way you get a feel for the atmosphere and find out whether athletics is for you. Would you like to join a training session? Sign up via email or a DM on Instagram. If you've got the taste for it after the trial sessions and want to become a member, sign up using the button below:",
     signupButton: "Sign up",
     deregisterBefore:
       "Want to cancel your membership at D.S.A.V. Dodeka? Send an email at least 4 weeks before the end of the quarter to ",
@@ -40,7 +46,18 @@ function Meetrainen() {
     <div className="meetrainen_1">
       <div className="meetrainen_2">
         <Header text={t.header} position="left" />
-        <p className="meetrainen_3">{t.body}</p>
+        <p className="meetrainen_3">
+          {t.bodyBefore}
+          <a
+            target="_blank"
+            rel="noreferrer"
+            href="https://forms.gle/ER8tFBzHvrEjc1ar6"
+            className="meetrainen_uitschrijflink"
+          >
+            {t.bodyLink}
+          </a>
+          {t.bodyAfter}
+        </p>
         <LocaleLink to="/account/register">
           <button className="schrijfInButton" id="submit_button" type="submit">
             {t.signupButton}
