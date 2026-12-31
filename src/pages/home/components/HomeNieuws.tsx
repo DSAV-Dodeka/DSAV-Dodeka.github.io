@@ -1,10 +1,14 @@
 import { useEffect, useState } from "react";
-import { Link } from "react-router";
+import LocaleLink from "$components/LocaleLink";
+import { useT, useContent, homeStrings } from "$functions/i18n.ts";
 import "./HomeNieuws.scss";
-import Nieuws from "../../../content/Nieuws.json";
+import NieuwsNl from "../../../content/Nieuws.json";
+import NieuwsEn from "../../../content/Nieuws.en.json";
 import nieuws from "$images/home/nieuws.webp";
 
 function HomeNieuws() {
+  const s = useT(homeStrings);
+  const Nieuws = useContent(NieuwsNl, NieuwsEn);
   // useEffect required: window is unavailable during SSR/prerender,
   // so we read innerWidth client-side to adjust the initial count.
   const [maxNieuws, setMaxNieuws] = useState(3);
@@ -29,13 +33,13 @@ function HomeNieuws() {
               <h1 className="home_nieuwstitel">{item.titel}</h1>
               <h2 className="home_nieuwsstukje">{item.tekst}</h2>
             </div>
-            <Link to={"/nieuws#" + item.id} className="no_underline">
-              <h2 className="home_nieuws_link">Lees meer</h2>
-            </Link>
+            <LocaleLink to={"/nieuws#" + item.id} className="no_underline">
+              <h2 className="home_nieuws_link">{s.nieuwsLink}</h2>
+            </LocaleLink>
           </div>
         ))}
       </div>
-      <div id="home_nieuws_title">NIEUWS</div>
+      <div id="home_nieuws_title">{s.nieuwsBand}</div>
     </div>
   );
 }

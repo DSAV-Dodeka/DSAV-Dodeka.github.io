@@ -2,17 +2,25 @@ import { useState } from "react";
 import "./eregalerij.scss";
 import Erelid from "./components/Erelid";
 import PageTitle from "../../../components/PageTitle";
-import EregalerijText from "../../../content/Eregalerij.json"
+import EregalerijTextNl from "../../../content/Eregalerij.json";
+import EregalerijTextEn from "../../../content/Eregalerij.en.json";
+import { useContent, useT, navStrings } from "$functions/i18n.ts";
+
+const toggleStrings = {
+  nl: { ereleden: "Ereleden", verdienste: "Leden van Verdienste" },
+  en: { ereleden: "Honorary members", verdienste: "Members of Merit" },
+};
 
 function Eregalerij() {
     const [galerij, setGalerij] = useState("Erelid");
+    const EregalerijText = useContent(EregalerijTextNl, EregalerijTextEn);
+    const nav = useT(navStrings);
+    const t = useT(toggleStrings);
 
-    // Keep track of which item to show the details of
     const [itemToShow, setItemToShow] = useState<string | null>(null);
     let lastClickedItem: string | null = null;
 
     const handleItemClick = (itemName : string) => {
-        // If the last clicked item is clicked again, close it
         if (lastClickedItem === itemName) {
             setItemToShow(null);
             lastClickedItem = null;
@@ -24,11 +32,11 @@ function Eregalerij() {
 
     return (
         <div>
-            <PageTitle title="Eregalerij" />
+            <PageTitle title={nav.eregalerij} />
             <div className="toggle_container">
                 <div className="eretoggle">
-                    <p className={"toggleLeft" + (galerij === "Erelid" ? " toggleActive" : " toggleInactive")} onClick={() => { setGalerij("Erelid") }}>Ereleden</p>
-                    <p className={"toggleRight" + (galerij === "Verdienste" ? " toggleActive" : " toggleInactive")} onClick={() => { setGalerij("Verdienste") }}>Leden van Verdienste</p>
+                    <p className={"toggleLeft" + (galerij === "Erelid" ? " toggleActive" : " toggleInactive")} onClick={() => { setGalerij("Erelid") }}>{t.ereleden}</p>
+                    <p className={"toggleRight" + (galerij === "Verdienste" ? " toggleActive" : " toggleInactive")} onClick={() => { setGalerij("Verdienste") }}>{t.verdienste}</p>
                 </div>
             </div>
 

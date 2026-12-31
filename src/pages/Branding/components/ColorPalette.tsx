@@ -1,5 +1,25 @@
 import { useClipboard } from "../hooks/useClipboard";
+import { useT } from "$functions/i18n.ts";
 import "./ColorPalette.scss";
+
+const colorStrings = {
+  nl: {
+    primary: "Primaire Kleuren",
+    secondary: "Secundaire Kleuren",
+    copy: "Kopieer",
+    copyValue: (label: string, value: string) => `Kopieer ${label} waarde ${value}`,
+    copyColor: (name: string, hex: string) => `Kopieer ${name} kleurcode ${hex}`,
+    copied: "Gekopieerd:",
+  },
+  en: {
+    primary: "Primary colours",
+    secondary: "Secondary colours",
+    copy: "Copy",
+    copyValue: (label: string, value: string) => `Copy ${label} value ${value}`,
+    copyColor: (name: string, hex: string) => `Copy ${name} colour code ${hex}`,
+    copied: "Copied:",
+  },
+};
 
 export interface ColorInfo {
   name: string;
@@ -40,6 +60,7 @@ function handleKeyDown(callback: () => void) {
 
 function ColorPalette() {
   const { copy, copied, copiedValue } = useClipboard();
+  const s = useT(colorStrings);
 
   const renderSwatch = (color: ColorInfo) => {
     const isLight = color.hex.toUpperCase() === "#FFFFFF";
@@ -53,7 +74,7 @@ function ColorPalette() {
           tabIndex={0}
           onClick={() => copy(color.hex)}
           onKeyDown={handleKeyDown(() => copy(color.hex))}
-          aria-label={`Kopieer ${color.name} kleurcode ${color.hex}`}
+          aria-label={s.copyColor(color.name, color.hex)}
         />
         <div className="color-swatch__info">
           <span className="color-swatch__name">{color.name}</span>
@@ -68,7 +89,7 @@ function ColorPalette() {
                 copy(color[key]);
               }}
               onKeyDown={handleKeyDown(() => copy(color[key]))}
-              aria-label={`Kopieer ${label} waarde ${color[key]}`}
+              aria-label={s.copyValue(label, color[key])}
             >
               <strong>{label}:</strong> {color[key]}
             </span>
@@ -81,13 +102,13 @@ function ColorPalette() {
   return (
     <div className="color-palette">
       <div className="color-palette__section">
-        <h3 className="color-palette__heading">Primaire Kleuren</h3>
+        <h3 className="color-palette__heading">{s.primary}</h3>
         <div className="color-palette__grid color-palette__grid--primary">
           {PRIMARY_COLORS.map(renderSwatch)}
         </div>
       </div>
       <div className="color-palette__section">
-        <h3 className="color-palette__heading">Secundaire Kleuren</h3>
+        <h3 className="color-palette__heading">{s.secondary}</h3>
         <div className="color-palette__grid color-palette__grid--secondary">
           {SECONDARY_COLORS.map(renderSwatch)}
         </div>
@@ -97,7 +118,7 @@ function ColorPalette() {
         role="status"
         aria-live="polite"
       >
-        Gekopieerd: {copiedValue}
+        {s.copied} {copiedValue}
       </div>
     </div>
   );

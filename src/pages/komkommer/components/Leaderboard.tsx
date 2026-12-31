@@ -1,6 +1,9 @@
 import { formatTime, cucumberCount } from "../utils";
 import type { LeaderboardEntry, TimesEntry } from "../utils";
 import timesDataFile from "../../../content/KomkommerTijden.json";
+import { useT } from "$functions/i18n.ts";
+
+const strings = { nl: { heading: "Ranglijst" }, en: { heading: "Leaderboard" } };
 
 interface LeaderboardProps {
   userTime: number;
@@ -49,7 +52,7 @@ export function Leaderboard({ userTime, userName }: LeaderboardProps) {
 
   return (
     <div className="leaderboard">
-      <h2 className="leaderboard__heading">Ranglijst</h2>
+      <h2 className="leaderboard__heading">{useT(strings).heading}</h2>
       <ol className="leaderboard__list">
         {entries.map((entry) => (
           <li

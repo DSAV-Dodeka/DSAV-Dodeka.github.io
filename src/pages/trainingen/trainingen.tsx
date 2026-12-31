@@ -4,12 +4,16 @@ import Trainingsinfo from "./components/Trainingsinfo";
 import Icons from "./components/Icons";
 import Baanatletiek from "./components/Baanatletiek";
 import Loopgroep from "./components/Loopgroep";
-import Text from "../../content/Trainingen.json";
+import TextNl from "../../content/Trainingen.json";
+import TextEn from "../../content/Trainingen.en.json";
+import { useContent, useT, navStrings } from "$functions/i18n.ts";
 
 function Trainingen() {
+  const Text = useContent(TextNl, TextEn);
+  const nav = useT(navStrings);
   return (
     <div>
-      <PageTitle title="Trainingen" />
+      <PageTitle title={nav.trainingen} />
       <Trainingstijden />
       <Trainingsinfo text={Text.algemeen.tekst} />
       <Baanatletiek text={Text.baanatletiek.tekst} />

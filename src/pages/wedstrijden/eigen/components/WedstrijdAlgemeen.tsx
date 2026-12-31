@@ -1,6 +1,12 @@
 import parse from "html-react-parser";
 import "./WedstrijdAlgemeen.scss";
 import { getHashedImageUrl } from "$functions/links";
+import { useT } from "$functions/i18n.ts";
+
+const strings = {
+  nl: { results: "Uitslagen", register: "Inschrijven" },
+  en: { results: "Results", register: "Register" },
+};
 
 interface WedstrijdAlgemeenProps {
   wedstrijd: {
@@ -13,6 +19,7 @@ interface WedstrijdAlgemeenProps {
 }
 
 function Wedstrijd(props: WedstrijdAlgemeenProps) {
+  const s = useT(strings);
   return (
     <div className="wedstrijd_algemeen">
       {props.wedstrijd.foto && (
@@ -34,7 +41,7 @@ function Wedstrijd(props: WedstrijdAlgemeenProps) {
           href={props.wedstrijd.uitslagen}
           className="inschrijf_button"
         >
-          Uitslagen
+          {s.results}
         </a>
       ) : "inschrijven" in props.wedstrijd && props.wedstrijd.inschrijven ? (
         <a
@@ -43,7 +50,7 @@ function Wedstrijd(props: WedstrijdAlgemeenProps) {
           href={props.wedstrijd.inschrijven}
           className="inschrijf_button"
         >
-          Inschrijven 
+          {s.register}
         </a>
       ) : (
         ""

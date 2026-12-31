@@ -1,7 +1,9 @@
-import { Link } from "react-router";
+import LocaleLink from "$components/LocaleLink";
 import PageTitle from "../../../components/PageTitle";
 import EigenWedstrijd from "./components/EigenWedstrijd";
-import TextWedstrijden from "../../../content/Wedstrijden.json";
+import TextWedstrijdenNl from "../../../content/Wedstrijden.json";
+import TextWedstrijdenEn from "../../../content/Wedstrijden.en.json";
+import { useContent, useT, navStrings } from "$functions/i18n.ts";
 import records from "../../../images/wedstrijden/records.webp";
 import "./Wedstrijden.scss";
 
@@ -18,12 +20,23 @@ const dateMap: Record<string, string> = {
   oktober: "oct",
   november: "nov",
   december: "dec",
+  january: "jan",
+  february: "feb",
+  march: "mar",
+  may: "may",
+  june: "jun",
+  july: "jul",
+  august: "aug",
+  october: "oct",
+  december_en: "dec",
 };
 
 export function wedstrijdGeweest(dateStringArg: string) {
   let dateString;
   if (dateStringArg.includes("en")) {
     dateString = dateStringArg.split("en")[1]!;
+  } else if (dateStringArg.includes(" and ")) {
+    dateString = dateStringArg.split(" and ")[1]!;
   } else {
     dateString = dateStringArg;
   }
@@ -38,9 +51,11 @@ export function wedstrijdGeweest(dateStringArg: string) {
 }
 
 function Wedstrijden() {
+  const TextWedstrijden = useContent(TextWedstrijdenNl, TextWedstrijdenEn);
+  const nav = useT(navStrings);
   return (
     <div>
-      <PageTitle title="Wedstrijden" />
+      <PageTitle title={nav.wedstrijden} />
       <div id="eigenWedstrijden">
         {TextWedstrijden.wedstrijden.map((wedstrijd) => (
           <EigenWedstrijd
@@ -55,10 +70,10 @@ function Wedstrijden() {
         ))}
       </div>
       <div className="wedstrijden_routes">
-        <Link className="wedstrijden_records" to="records">
-          <h1 className="wedstrijden_link_header">Records</h1>
+        <LocaleLink className="wedstrijden_records" to="/wedstrijden/records">
+          <h1 className="wedstrijden_link_header">{nav.records}</h1>
           <img src={records} className="wedstrijden_link_image" alt="" />
-        </Link>
+        </LocaleLink>
       </div>
     </div>
   );

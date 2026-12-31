@@ -1,10 +1,19 @@
 import { useState } from "react";
 import Nieuwsbericht from "../nieuws/components/Nieuwsbericht";
-import SpikeText from "../../../content/Spike.json";
+import SpikeTextNl from "../../../content/Spike.json";
+import SpikeTextEn from "../../../content/Spike.en.json";
+import { useContent, useT } from "$functions/i18n.ts";
 import "./Spike.scss";
 import logo from "$images/spike/logo.webp";
 
+const loadMore = {
+  nl: "LAAD MEER",
+  en: "LOAD MORE",
+};
+
 function Spike() {
+  const SpikeText = useContent(SpikeTextNl, SpikeTextEn);
+  const loadMoreLabel = useT(loadMore);
   const [nBerichten, setNBerichten] = useState(3);
 
   return (
@@ -16,9 +25,6 @@ function Spike() {
           className="spike_1"
         />
       </div>
-      {/*{!authState.isAuthenticated && (
-                <p className="spike_status">Deze pagina is helaas niet toegankelijk als je niet ingelogd bent. Log in om deze pagina te kunnen bekijken.</p>
-            )}*/}
       {true && (
         <>
           <div
@@ -51,7 +57,7 @@ function Spike() {
               (nBerichten >= SpikeText.nieuwsberichten.length ? " hidden" : "")
             }
           >
-            LAAD MEER
+            {loadMoreLabel}
           </button>
         </>
       )}

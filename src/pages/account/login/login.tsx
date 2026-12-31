@@ -1,8 +1,9 @@
 import { useState } from "react";
 import { SessionInfo, useSessionInfo } from "$functions/query";
 import { useQueryClient } from "@tanstack/react-query";
-import { useNavigate, Link } from "react-router";
+import LocaleLink from "$components/LocaleLink";
 import { login } from "$functions/flows/login.ts";
+import { useLocaleNavigate } from "$functions/i18n.ts";
 import PageTitle from "$components/PageTitle.tsx";
 import "./login.css";
 
@@ -25,7 +26,7 @@ function computeState(
 
 export default function Login() {
   const queryClient = useQueryClient();
-  const navigate = useNavigate();
+  const navigate = useLocaleNavigate();
   const [pressedLogin, setPressedLogin] = useState(false);
   const [status, setStatus] = useState("");
 
@@ -131,9 +132,9 @@ export default function Login() {
       </form>
 
       <div className="login-section login-link-section">
-        <Link to="/account/password-reset" className="login-link">
+        <LocaleLink to="/account/password-reset" className="login-link">
           Forgot your password?
-        </Link>
+        </LocaleLink>
       </div>
 
       {displayStatus && (

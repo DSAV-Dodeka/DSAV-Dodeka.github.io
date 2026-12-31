@@ -1,9 +1,20 @@
-import { Links, Meta, Outlet, Scripts, ScrollRestoration } from "react-router";
+import {
+  Links,
+  Meta,
+  Outlet,
+  Scripts,
+  ScrollRestoration,
+  useLocation,
+} from "react-router";
+import { detectLocale, htmlStrings } from "$functions/i18n.ts";
 import "./index.scss";
 
 export function Layout({ children }: { children: React.ReactNode }) {
+  const locale = detectLocale(useLocation().pathname);
+  const { lang, title, description } = htmlStrings[locale];
+
   return (
-    <html lang="nl">
+    <html lang={lang}>
       <head>
         <meta charSet="UTF-8"></meta>
         <link rel="manifest" href="manifest.json" />
@@ -13,11 +24,8 @@ export function Layout({ children }: { children: React.ReactNode }) {
           name="viewport"
           content="width=device-width, initial-scale=1.0"
         ></meta>
-        <title>D.S.A.V. Dodeka - Delftse Studenten Atletiekvereniging</title>
-        <meta
-          name="description"
-          content="D.S.A.V. Dodeka is dé studenten atletiekvereniging van Delft. Bij Dodeka kan je alle atletiekonderdelen, op elk niveau trainen. Daarnaast doen we mee aan wedstrijden en hebben we vaak gezellige borrels en leuke activiteiten."
-        ></meta>
+        <title>{title}</title>
+        <meta name="description" content={description}></meta>
         <Meta />
         <Links />
       </head>

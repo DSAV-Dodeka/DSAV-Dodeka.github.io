@@ -1,4 +1,5 @@
-import { Link } from "react-router";
+import LocaleLink from "$components/LocaleLink";
+import { useT, contactBarStrings } from "$functions/i18n.ts";
 import "./ContactBar.scss";
 
 import Heading from "./Heading";
@@ -7,21 +8,22 @@ import virtuoos from "$images/sponsors/virtuoos.webp";
 
 
 function ContactBar() {
+  const s = useT(contactBarStrings);
   return (
     <div id="contact_bar">
       <div className="bar_container">
-        <Link className="no_underline" to="/contact">
-          <Heading title="Contactinformatie" />
-        </Link>
+        <LocaleLink className="no_underline" to="/contact">
+          <Heading title={s.contactHeading} />
+        </LocaleLink>
         <div className="bar_info">
           <p>
-            Email:{" "}
+            {s.emailLabel}
             <a href="mailto:bestuur@dsavdodeka.nl" className="bar_link">
               bestuur@dsavdodeka.nl
             </a>
           </p>
           <p>
-            Trainingslocatie:{" "}
+            {s.locationLabel}
             <a
               target="_blank"
               rel="noreferrer"
@@ -31,9 +33,9 @@ function ContactBar() {
               Sportring 12, Delft
             </a>
           </p>
-          <Link to="/contact" className="bar_link">
-            F.A.Q.
-          </Link>
+          <LocaleLink to="/contact" className="bar_link">
+            {s.faqLink}
+          </LocaleLink>
           <br />
           <a
             href="/files/privacyverklaring_dodeka_okt25.pdf"
@@ -41,24 +43,24 @@ function ContactBar() {
             rel="noreferrer"
             className="bar_link"
           >
-            Privacyverklaring D.S.A.V. Dodeka
+            {s.privacy}
           </a>
         </div>
       </div>
       <div className="bar_container">
-        <Link className="no_underline" to="/trainingen#">
-          <Heading title="Trainingsdagen" />
-        </Link>
+        <LocaleLink className="no_underline" to="/trainingen#">
+          <Heading title={s.trainingDaysHeading} />
+        </LocaleLink>
         <div className="bar_info">
-          <p>Maandag 18:15 - 19:45</p>
-          <p>Woensdag 18:15 - 19:45</p>
-          <p>Zaterdag 10:15 - 11:45</p>
+          <p>{s.monday}</p>
+          <p>{s.wednesday}</p>
+          <p>{s.saturday}</p>
         </div>
       </div>
       <div className="bar_container">
-        <Link className="no_underline" to="/contact/sponsors#">
-          <Heading title="Sponsors" />
-        </Link>
+        <LocaleLink className="no_underline" to="/contact/sponsors#">
+          <Heading title={s.sponsorsHeading} />
+        </LocaleLink>
         <div className="bar_info">
           <a
             target="_blank"
@@ -77,7 +79,7 @@ function ContactBar() {
               alt="Virtuoos"
               className="bar_sponsor virtuoos_bar"
             ></img>
-          </a>          
+          </a>
         </div>
       </div>
     </div>

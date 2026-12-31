@@ -1,0 +1,237 @@
+{
+    "commissies": [
+        {
+            "naam": ".ComCom",
+            "info": "The .ComCom is the committee that has built this website over the past years and still maintains it. Without us this website wouldn't exist, and all the other committees couldn't even stand here. We continue to expand the website, and now that the login system is working we're getting to work this year on building a sign-up system for all trainings, drinks and activities. We also keep you up to date on all news and meets we organise. If you find a bug or have a nice idea, speak to one of the committee members or send an email to content.comcom@dsavdodeka.nl.",
+            "leden": [
+                { "naam": "Mei Chang", "functie": "Chair", "foto": "meichang" },
+                { "naam": "Jefry", "functie": "AI Engineer", "foto": "jefry" },
+                { "naam": "Katharina", "functie": "Senior Backend Developer", "foto": "placeholder" },
+                { "naam": "Tijmen", "functie": "Senior Frontend Developer", "foto": "tijmen" },
+                { "naam": "Anne-Wil", "functie": "Medior Frontend Developer", "foto": "annewil" },
+                { "naam": "Ymme", "functie": "Senior Frontend Developer", "foto": "ymme" },
+                { "naam": "Xylander", "functie": "Junior Frontend Developer", "foto": "xylander" },
+                { "naam": "Kyllian", "functie": "QomQommer", "foto": "placeholder" }
+            ],
+            "fotos": "comcom"
+        },
+        {
+            "naam": "BarCo",
+            "info": "The BarCo is the most important committee within Dodeka. Within this club we make sure our athletes don't get too sporty, so the vibe stays a bit laid-back. Every Wednesday you can come to us for a cold drink and a warm plate of food. We also host a themed social every so often and encourage everyone to get to know new people! As a BarCo member you can turn any silly idea into a fun social, and you'll easily get to know people within the club. 12 big kisses from the BarCo.",
+            "leden": [
+                { "naam": "Jacco", "functie": "Chair", "foto": "placeholder" },
+                { "naam": "Roy", "functie": "Secretary", "foto": "placeholder" },
+                { "naam": "Bas", "functie": "Treasurer", "foto": "placeholder" },
+                { "naam": "Youri", "functie": "Commissioner Food", "foto": "placeholder" },
+                { "naam": "Dusan", "functie": "Commissioner Promo", "foto": "placeholder" },
+                { "naam": "Tim P", "functie": "QQ", "foto": "placeholder" }
+            ],
+            "fotos": "barco"
+        },
+        {
+            "naam": "BatCie",
+            "info": "As BatCie we organise the epic Batavierenrace for the mega-cosy Dodeka team. The Bata takes place on 23–25 April 2027 in the east of the country (around Nijmegen and Enschede). During this amazing weekend you can combine running and partying, which is super cool. With a team of 25 people you run a total distance of 175 kilometres in relay form. Our team is about performance, but even more about having a good time. Because you sleep in tents together, it's very cosy and you meet people from all over the country. In short: a top weekend! For reach-outs we're approachable at trainings and reachable by fax at 121212.",
+            "leden": [
+                { "naam": "Owyn", "functie": "Chair", "foto": "placeholder" },
+                { "naam": "Candela", "functie": "Secretary", "foto": "placeholder" },
+                { "naam": "Sander", "functie": "Treasurer", "foto": "placeholder" },
+                { "naam": "Lars", "functie": "Commissioner Logistics", "foto": "placeholder" },
+                { "naam": "Kyllian", "functie": "QQ", "foto": "placeholder" }
+            ],
+            "fotos": "batcie"
+        },
+        {
+            "naam": "Dies",
+            "info": "The Dies committee makes sure Dodeka's eighth birthday is one to never forget. We feel honoured that during the Dies week we may help Arnold be not just an aardvark but also a party animal!",
+            "leden": [
+                { "naam": "Mei Chang", "functie": "Chair", "foto": "placeholder" },
+                { "naam": "Nadine", "functie": "Secretary", "foto": "placeholder" },
+                { "naam": "Jasmijn", "functie": "Treasurer", "foto": "placeholder" },
+                { "naam": "Joni", "functie": "Commissioner Logistics", "foto": "placeholder" },
+                { "naam": "Mare", "functie": "Commissioner Promo", "foto": "placeholder" },
+                { "naam": "Wyna", "functie": "QQ", "foto": "placeholder" }
+            ],
+            "fotos": "dies"
+        },
+        {
+            "naam": "FOCUS",
+            "info": "Our committee makes sure that all the beautiful things that happen at the club are captured as well as possible in photos and videos. We're also responsible for Dodeka's promotion. We do this with posters, stickers and photos on various social media, so follow us and you may see yourself back on the Instagram account!",
+            "leden": [
+                { "naam": "Itse", "functie": "Chair", "foto": "placeholder" },
+                { "naam": "Fridde", "functie": "Secretary", "foto": "placeholder" },
+                { "naam": "Sanne", "functie": "Commissioner Visuals", "foto": "placeholder" },
+                { "naam": "Egill", "functie": "Commissioner Admin", "foto": "placeholder" },
+                { "naam": "Ruben", "functie": "Commissioner Content", "foto": "placeholder" },
+                { "naam": "Ivar", "functie": "QQ", "foto": "placeholder" }
+            ],
+            "fotos": "focus"
+        },
+        {
+            "naam": "Kasco",
+            "info": "The Kasco is a committee of independent members that audits the treasurer's bookkeeping. This is legally required in the Netherlands, to ensure financial transparency within an association. We take on this important task. Among other things, we check whether the annual accounts are correct and complete, whether all statutory obligations such as taxes have been met, and whether the financial policy is sound. Based on our findings we advise the general members' meeting on the approval of the board's policy.",
+            "leden": [
+                { "naam": "Bart", "functie": "Member", "foto": "bart_kasco" },
+                { "naam": "Lars", "functie": "Member", "foto": "lars_kasco" },
+                { "naam": "Stefan", "functie": "Member", "foto": "stefan_kasco" },
+                { "naam": "Thomas", "functie": "Alternate member", "foto": "thomas_kasco" }
+            ],
+            "fotos": "kasco"
+        },
+        {
+            "naam": "LSK Stair Climbing Race",
+            "info": "On Friday 11 December it is once again time for the LSK Stair Climbing Race 2026. After last year's success this year's event will again take place in the beautiful Electrical Engineering, Mathematics & Computer Science (EWI) building. In the different categories, competitors will battle it out for the gold medal. This year you can choose between 10 floors, 20 floors, or the 4×5-floor relay. There will also be a separate employee category. Do you think you have what it takes to conquer all those stairs and crown yourself THE Dutch Student Champion? Sign up quickly and brace yourself for the stairs!",
+            "leden": [
+                { "naam": "Dagmar", "functie": "Chair", "foto": "placeholder" },
+                { "naam": "Rob", "functie": "Secretary", "foto": "placeholder" },
+                { "naam": "Sven", "functie": "Treasurer", "foto": "sven" },
+                { "naam": "Stan", "functie": "Commissioner Race", "foto": "placeholder" },
+                { "naam": "Ivar", "functie": "QQ", "foto": "placeholder" }
+            ],
+            "fotos": "nskmeerkamp"
+        },
+        {
+            "naam": "Quico",
+            "info": "The Quico is the committee that is continuously looking for ways to financially support Dodeka. We organise running clinics for companies, work actions for our members, or sit down with potential partners. Thanks to our partners the club can invest in equipment, meets and fun activities, contributing to the athletic and social development of our members. If you are interested in becoming a partner of our club, the Quico is happy to think along about what is possible. Think of a banner at one of our meets, a logo on a shirt, or promotion on our social media channels. Feel free to get in touch via samenwerkingdodeka@gmail.com for a chat about the possibilities!",
+            "leden": [
+                { "naam": "Stan", "functie": "Chair", "foto": "stan" },
+                { "naam": "Tobias", "functie": "Secretary", "foto": "tobias" },
+                { "naam": "Sven", "functie": "Treasurer", "foto": "sven" },
+                { "naam": "Aron", "functie": "Communicaris Future", "foto": "aron" },
+                { "naam": "Lou", "functie": "Commissioner Work Actions", "foto": "lou" },
+                { "naam": "Tim", "functie": "QQ", "foto": "tim" }
+            ],
+            "fotos": "quico"
+        },
+        {
+            "naam": "RedaXII",
+            "info": "The RedaXII writes and publishes the newsletters and the yearbook. For this we gather pieces and photos so that members stay informed about what has happened over the past period. On top of that there is a yearbook at the end of the year for anyone who wants it, as a summary and memory of what will surely again be a great year at the club. Do you have a good idea or a fun story for the newsletter or the yearbook? Don't hesitate to speak to one of the RedaXII members or email redaxii@dsavdodeka.nl. If you have a nice quote from someone, you can send it to Kyllian.",
+            "leden": [
+                { "naam": "Aron", "functie": "Chair", "foto": "placeholder" },
+                { "naam": "Anne", "functie": "Secretary/Treasurer", "foto": "placeholder" },
+                { "naam": "Annemijn", "functie": "Commissioner Content", "foto": "placeholder" },
+                { "naam": "Line", "functie": "Commissioner Flexible", "foto": "placeholder" },
+                { "naam": "Joris", "functie": "Commissioner Design", "foto": "placeholder" },
+                { "naam": "Vincent", "functie": "Commissioner Design", "foto": "placeholder" },
+                { "naam": "Nienke", "functie": "Commissioner Design", "foto": "placeholder" },
+                { "naam": "Wyna", "functie": "QQ", "foto": "placeholder" }
+            ],
+            "fotos": "redaxii"
+        },
+        {
+            "naam": "SAX",
+            "info": "Yoooo! We are the SAX! We will be organising fantastic SAXivities for the coolest Dodekaëders this year. With the SAX we think up SAXivities, plan them in, and of course execute the plans on the day itself. Each year many different SAXivities are organised, for instance a Sintenkerstennieuw dinner, a house race and various kinds of outings. At the Sinterkerstennieuw dinner, the first SAXivity we will organise, everyone can show off their cooking skills (and drink lots of wine). At every drinks a Saxbax is pulled, and you'll recognise us (or join us): 'SAX SAX SAX PULLS A BAX!' At the SAX, enthusiasm and creativity come together in organising the SAXivities, and it's always fun!",
+            "leden": [
+                { "naam": "Hannah", "functie": "Chair", "foto": "placeholder" },
+                { "naam": "Youri", "functie": "Secretary", "foto": "placeholder" },
+                { "naam": "Roman", "functie": "Treasurer", "foto": "placeholder" },
+                { "naam": "Eefje", "functie": "Commissioner Prominent", "foto": "placeholder" },
+                { "naam": "Geert", "functie": "Commissioner Brainstorm", "foto": "placeholder" },
+                { "naam": "Chiem", "functie": "Qommissaris Qommissaris", "foto": "placeholder" }
+            ],
+            "fotos": "sax"
+        },
+        {
+            "naam": "Snowdeka",
+            "info": "In February it's time again — a group of 30 Dodekaëders is going skiing in the beautiful Alps! Besides lots of snow fun, Snowdeka will make sure there are plenty of fun activities to do. We're going skiing, snowboarding and, of course, partying together! It will be a busy and cosy week, so fun that after the WiSpo everyone basically needs a week of holiday. As a committee we'll make sure it's an unforgettable trip for everyone!",
+            "leden": [
+                { "naam": "Coen", "functie": "Chair", "foto": "placeholder" },
+                { "naam": "Marien", "functie": "Secretary", "foto": "marien" },
+                { "naam": "Lou", "functie": "Treasurer", "foto": "placeholder" },
+                { "naam": "Tobias", "functie": "Commissioner Activities", "foto": "placeholder" },
+                { "naam": "Ivar", "functie": "QQ", "foto": "placeholder" }
+            ],
+            "fotos": "snowdeka"
+        },
+        {
+            "naam": "Startco",
+            "info": "The StartCommittee's important task is to make sure all new students know the name 'D.S.A.V. Dodeka' and what our beautiful club stands for. We do this by organising epic activities during the OWee, introducing new students to athletics and the club in a fun way. The StartCo attends the parade, the info market and the activity market, and during the last OWee the StartCo organised a run club around Delft. After the OWee the StartCo makes sure all new members feel at home at the club through mentor groups, and by organising the most fun weekend of the year: the StartWeekend. Here new and old members can get to know each other (even) better by doing fun (and sporty) activities together — and of course partying. Will D.S.A.V. Dodeka be your starting shot for a great student time too?",
+            "leden": [
+                { "naam": "Wyna", "functie": "Chair", "foto": "placeholder" },
+                { "naam": "Jasmijn", "functie": "Secretary", "foto": "placeholder" },
+                { "naam": "Carsten", "functie": "Treasurer", "foto": "placeholder" },
+                { "naam": "Sander", "functie": "Commissioner Logistics", "foto": "placeholder" },
+                { "naam": "Lucas", "functie": "Commissioner Startweekend", "foto": "placeholder" },
+                { "naam": "Roanna", "functie": "Commissioner Promo", "foto": "placeholder" },
+                { "naam": "Merel", "functie": "QQ", "foto": "placeholder" },
+                { "naam": "Anne", "functie": "QQ", "foto": "placeholder" }
+            ],
+            "fotos": "startco"
+        },
+        {
+            "naam": "Sunrice",
+            "info": "As SunRice we organise the most epic summer trip for Dodeka. Since the heavy study year is finally over by then, we want to reward our members with a wonderful holiday. We take care of fun activities on the trip, a cool location, and on top of that we make sure the trip runs smoothly and stress-free. As proud members of Dodeka we are of course fans of a sporty trip, so that certainly won't be missing. In short: a perfect trip! See you there. Kisses, the SunRice!",
+            "leden": [
+                { "naam": "Ivar", "functie": "Chair", "foto": "placeholder" },
+                { "naam": "Joris", "functie": "Chair", "foto": "placeholder" },
+                { "naam": "Christiaan", "functie": "Secretary", "foto": "placeholder" },
+                { "naam": "Aron", "functie": "Treasurer", "foto": "placeholder" },
+                { "naam": "Julia", "functie": "Commissioner Activities", "foto": "placeholder" },
+                { "naam": "Rob", "functie": "Commissioner Logistics", "foto": "placeholder" },
+                { "naam": "Tim P", "functie": "QQ", "foto": "placeholder" }
+            ],
+            "fotos": "sunrice"
+        },
+        {
+            "naam": "Coaches",
+            "info": "As a committee we deliver epic trainings that we also prepare very well, so we always know what we're going to do. Every year we produce dozens of phenomenal NSK medals by dedicating ourselves day and night. We've won the ZeuS trophy five times in a row thanks to the coaches. We have of course only so many members thanks to our committee. We can achieve this because we're as many as 12 'vo coaches, making us the biggest committee. We organise more activities than all other committees combined and our activities have the most sign-ups.",
+            "leden": [
+                { "naam": "Jefry", "functie": "Track coach", "foto": "Jefry" },
+                { "naam": "Stan", "functie": "Coach coordinator", "foto": "Stan" },
+                { "naam": "Tijmen", "functie": "MiLa coach", "foto": "Tijmen" },
+                { "naam": "Robert", "functie": "Running coach", "foto": "Robert" },
+                { "naam": "Joris", "functie": "Track coach", "foto": "Joris" },
+                { "naam": "Jamie", "functie": "Running coach", "foto": "jamie" },
+                { "naam": "Eric", "functie": "Track coach", "foto": "eric" },
+                { "naam": "Anne-Wil", "functie": "Track coach", "foto": "annewil" },
+                { "naam": "Stefan", "functie": "Track coach", "foto": "placeholder" },
+                { "naam": "Ivar", "functie": "Track coach", "foto": "Ivar" },
+                { "naam": "Tobias", "functie": "Track coach", "foto": "placeholder" },
+                { "naam": "Kyllian", "functie": "Running coach", "foto": "placeholder" },
+                { "naam": "Aron", "functie": "Track coach", "foto": "placeholder" },
+                { "naam": "Xylander", "functie": "QQ", "foto": "Xylander" }
+            ],
+            "fotos": "trainers"
+        }
+    ],
+    "oude commissies":[
+        {
+            "naam": "NSK Stair Climbing",
+            "info": "Waddup, we love stair climbing — ladders, lifts, anything that goes up is super cool to us. Last year we organised the Dutch Student Championship Stair Climb, so it's kind of late for us to be on the website now, but the photos are really nice, so we can still shine on the site for a bit.",
+            "leden": [
+                { "naam": "Melle", "functie": "Chair", "foto": "melle" },
+                { "naam": "Mano", "functie": "Secretary", "foto": "mano" },
+                { "naam": "Maaike ", "functie": "Treasurer", "foto": "maaike" },
+                { "naam": "Donne", "functie": "Commissioner Race", "foto": "donne" },
+                { "naam": "Annejet", "functie": "Commissioner food, party and sleep", "foto": "annejet" },
+                { "naam": "Marien", "functie": "QQ", "foto": "marien" },
+                { "naam": "Tijmen", "functie": "QQ", "foto": "tijmen" }
+            ],
+            "fotos": "nsktrap"
+        },
+        {
+            "naam": "NSK Combined Events",
+            "info": "It's time again. A new year and another year that Dodeka gets to organise an NSK — the NSK Combined Events! It will take place on Saturday 11 May and Sunday 12 May, at the athletics track in Delft. As the name suggests, everyone will compete to become the best all-round athlete. Like every NSK Combined Events, there will be the usual combined event and running combined event for men and women. If you're thinking: 'I'm not ready at all for such a full combined event :(' — don't worry! From this year there is also an Intermediate combined event for men and women. It has fewer disciplines, lower hurdles and lighter weights. With these two new variants, the NSK Combined Events is accessible to everyone! Alongside all that competing, there's of course also the fun. During dinner in the evening there will be a demonstration meet followed by an epic party! Pop 11–12 May in your calendar and we'll see you there!",
+            "leden": [
+                { "naam": "Roy", "functie": "Chair", "foto": "roy" },
+                { "naam": "Larissa", "functie": "Secretary", "foto": "larissa" },
+                { "naam": "Sven", "functie": "Treasurer", "foto": "sven" },
+                { "naam": "Robert", "functie": "Commissioner Race", "foto": "robert" },
+                { "naam": "Youri", "functie": "Commissioner PR", "foto": "youri" },
+                { "naam": "Anna", "functie": "QQ", "foto": "anna" }
+            ],
+            "fotos": "nskmeerkamp"
+        },
+        {
+            "naam": "Stair Climbing Race",
+            "info": "On Friday 28 November it is once again time for the Delft Stair Climbing Championships 2025. After last year's success this year's event will again take place in the beautiful Electrical Engineering, Mathematics & Computer Science (EWI) building. In the different categories, competitors will battle it out for the gold medal. This year you can choose between 10 floors, 20 floors, or the 4×5-floor relay. There will also be a separate employee category. Do you think you have what it takes to conquer all those stairs and crown yourself THE Champion of Delft? Sign up quickly and brace yourself for the stairs!",
+            "leden": [
+                { "naam": "Maaike", "functie": "Chair", "foto": "placeholder" },
+                { "naam": "Anne", "functie": "Secretary/QQ", "foto": "placeholder" },
+                { "naam": "Stan", "functie": "Treasurer", "foto": "placeholder" },
+                { "naam": "Kyllian", "functie": "Commissioner Race", "foto": "placeholder" },
+                { "naam": "Tijmen", "functie": "QQ/Secretary", "foto": "placeholder" }
+            ],
+            "fotos": "trap"
+        }
+    ]
+}

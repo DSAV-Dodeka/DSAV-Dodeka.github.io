@@ -10,7 +10,7 @@ import "./layout.css";
 
 export default function AppLayout() {
   const { pathname } = useLocation();
-  const isHome = pathname === "/";
+  const isHome = pathname === "/" || pathname === "/en" || pathname === "/en/";
 
   useEffect(() => {
     window.scrollTo(0, 0);

@@ -1,8 +1,26 @@
 import "./Wedstrijd.scss";
 import { getHashedImageUrl } from "$functions/links";
+import { useT } from "$functions/i18n.ts";
 import goud from "$images/wedstrijden/goud.webp";
 import zilver from "$images/wedstrijden/zilver.webp";
 import brons from "$images/wedstrijden/brons.webp";
+
+const strings = {
+  nl: {
+    prizes: "Prijzen",
+    notable: "Bijzondere prestaties",
+    gold: "Goud",
+    silver: "Zilver",
+    bronze: "Brons",
+  },
+  en: {
+    prizes: "Prizes",
+    notable: "Notable performances",
+    gold: "Gold",
+    silver: "Silver",
+    bronze: "Bronze",
+  },
+};
 
 interface Prijs {
   plaats: number;
@@ -58,13 +76,13 @@ function getMedaille(prijzen: Prijs[], plek: number): string {
   return resultaat.length ? resultaat.join(", ") : "-";
 }
 
-const MEDAILLES = [
-  { plek: 1, src: goud, alt: "Goud" },
-  { plek: 2, src: zilver, alt: "Zilver" },
-  { plek: 3, src: brons, alt: "Brons" },
-];
-
 function Wedstrijd(props: WedstrijdProps) {
+  const s = useT(strings);
+  const medailles = [
+    { plek: 1, src: goud, alt: s.gold },
+    { plek: 2, src: zilver, alt: s.silver },
+    { plek: 3, src: brons, alt: s.bronze },
+  ];
   return (
     <div className="wedstrijd_hoogtepunten">
       {/* Titel en foto delen één clip-path, zodat de schuine rand één doorlopende lijn is. */}
@@ -80,9 +98,9 @@ function Wedstrijd(props: WedstrijdProps) {
       </div>
 
       <section className="hoogtepunten_prijzen">
-        <h3 className="hoogtepunten_titel">Prijzen</h3>
+        <h3 className="hoogtepunten_titel">{s.prizes}</h3>
         <div className="hoogtepunten_rijen">
-          {MEDAILLES.map((m) => (
+          {medailles.map((m) => (
             <div className="hoogtepunten_rij" key={m.plek}>
               <img className="hoogtepunten_medaille" src={m.src} alt={m.alt} />
               <p className="hoogtepunten_text">{getMedaille(props.prijzen, m.plek)}</p>
@@ -92,7 +110,7 @@ function Wedstrijd(props: WedstrijdProps) {
       </section>
 
       <section className="hoogtepunten_prestaties">
-        <h3 className="hoogtepunten_titel">Bijzondere prestaties</h3>
+        <h3 className="hoogtepunten_titel">{s.notable}</h3>
         <div className="hoogtepunten_rijen">
           {props.prestaties
             .filter((p) => p.trim() !== "")

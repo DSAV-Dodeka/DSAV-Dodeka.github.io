@@ -1,0 +1,133 @@
+{
+    "Trainers": [
+        {
+            "naam": "Jefry el Bhwash",
+            "foto": "Jefry",
+            "trainerType": "Track coach",
+            "favorieteOnderdeel": "I most enjoy doing pole vault myself, but I most enjoy helping people become even better sprinters.",
+            "trainerSinds": "2023",
+            "expertise": "I love telling you why you're doing certain things during my trainings. In my view that makes it not only much more effective, but also easier to execute. Sometimes I stand on the sideline with an iPad to show you in detail what you're doing, so you get a better picture of where you want to go and can go with your technique. Especially for the beginning athlete I can quickly help you move like a real athlete!"
+        },
+        {
+            "naam": "Stan van Tilburg",
+            "foto": "Stan",
+            "trainerType": "MiLa coach",
+            "trainerSinds": "2018",
+            "expertise": "I always enjoy being at the athletics track as a coach. I started by coaching youngsters and juniors and then coached running at Loopgroep Galder for two years. Since 2023 I have been MiLa coach ('vo) at D.S.A.V. Dodeka! I know a lot about sports first aid, injuries and load management, so if you have a pain or doubts about your training, feel free to come and talk to me!"
+        },
+        {
+            "naam": "Tijmen Hoedjes",
+            "foto": "Tijmen",
+            "trainerType": "MiLa coach",
+            "favorieteOnderdeel": "800 and 1500 metres",
+            "trainerSinds": "2023",
+            "expertise": "I have trained at a high level for several years. I use those experiences to produce high-quality training for every level. On top of that, I know well when athletes are having a tough time and need a reduction of training load."
+        },
+        {
+            "naam": "Robert Meier",
+            "foto": "Robert",
+            "trainerType": "Running coach",
+            "favorieteOnderdeel": "On the track the 5 km, on the road it can go longer up to a half marathon",
+            "trainerSinds": "2023",
+            "expertise": "I try to mix the experience of several different running coaches with my own ideas, to give effective and fun trainings that both improve you and prevent excessive load, so you will hopefully suffer fewer injuries. I also like helping with direct race preparation and planning, for anything from national championships to local cross meets."
+        },
+        {
+            "naam": "Joris Gudde",
+            "foto": "Joris",
+            "trainerType": "Track coach",
+            "favorieteOnderdeel": "Twenty-athlon",
+            "trainerSinds": "2016, and since 2024 I've been a coach at Dodeka where I coach every event.",
+            "expertise": "Over the years I have trained almost every event many times over. After many years of training myself, I started coaching in 2016, where I gained experience with different age groups and sharpened my expertise in various events. I mainly use my own experiences to guide beginning and experienced athletes. I also find the social side very important in my trainings — in my view you train better if you have some fun between the moments of concentration."
+        },
+        {
+            "naam": "Jamie Hanselaar",
+            "foto": "jamie",
+            "trainerType": "Running coach",
+            "favorieteOnderdeel": "800 metres, because it's the ultimate challenge: combining speed and endurance in a few minutes of pure pain",
+            "trainerSinds": "2016 (children up to 9 years old) and since 2024 coaching students (a bit more focus, a bit fewer crocodile tears).",
+            "expertise": "Data, details and solid results — that's my thing. I'm completely obsessed with running data. Speeds, times, progression; I analyse it all down to the smallest numbers. And the best part? I turn those insights into rock-solid improvements for you. I'm also a master of creativity: warm-ups that sharpen you, game formats everyone wants to join, and schedules with just the right twist so you not only improve but also have fun."
+        },
+        {
+            "naam": "Eric van Pijlen",
+            "foto": "eric",
+            "trainerType": "Track coach",
+            "favorieteOnderdeel": "Pole vault",
+            "trainerSinds": "2024",
+            "expertise": "I'm good at entertaining people during coaching. For instance, I recently fell flat on my face during a long jump session, my trousers were covered in mud and everyone had a laugh. Hopefully they also enjoy the training itself."
+        },
+        {
+            "naam": "Anne-Wil van Werkhoven",
+            "foto": "annewil",
+            "trainerType": "Track coach",
+            "favorieteOnderdeel": "Triple jump",
+            "trainerSinds": "2025",
+            "expertise": "Since I was five I've been hopping around on the athletics track, and I still do so with a lot of fun. In the meantime I've followed many trainings at various tracks and with all sorts of coaches. Those experiences, together with what I learned during the coach course, I now try to use to deliver trainings that are fun and instructive for athletes of every level. I've eventually specialised in long jump and triple jump, but I also enjoy coaching other technical events. What I like to see is when athletes enjoy moving (together) and notice they're gaining confidence in what they can do."
+        },
+        {
+            "naam": "Stefan",
+            "foto": "placeholder",
+            "trainerType": "Track coach",
+            "favorieteOnderdeel": "Hurdles",
+            "trainerSinds": "2025",
+            "expertise": "As a child I already started hurdling by jumping over obstacles in the garden, and from age 12 I was allowed in the hurdles group — since then I train hurdles once a week. I've gained experience from different coaches and try to apply this as much as possible in my trainings. I most enjoy coaching a steady group of athletes so that I can see them progress over time and help them work toward certain goals. But it's also really fun when new athletes try it for the first time, because then you can often make huge steps with just a few basic tips."
+        },
+        {
+            "naam": "Ivar",
+            "foto": "Ivar",
+            "trainerType": "Track coach",
+            "favorieteOnderdeel": "High jump",
+            "trainerSinds": "2025",
+            "expertise": "Thanks to the many hours I've devoted to combined events myself, I know the technical tricks for many of the disciplines. When I give a tip I'm always willing to explain in detail how and why, so that athletes really understand why a certain change is beneficial."
+        },
+        {
+            "naam": "Xylander",
+            "foto": "Xylander",
+            "trainerType": "Track coach",
+            "favorieteOnderdeel": "Pole vault",
+            "trainerSinds": "2025",
+            "expertise": ""
+        },
+        {
+            "naam": "Tobias",
+            "foto": "placeholder",
+            "trainerType": "Track coach",
+            "favorieteOnderdeel": "",
+            "trainerSinds": "2026",
+            "expertise": ""
+        },
+        {
+            "naam": "Kyllian",
+            "foto": "placeholder",
+            "trainerType": "Running coach",
+            "favorieteOnderdeel": "",
+            "trainerSinds": "2026",
+            "expertise": ""
+        },
+        {
+            "naam": "Aron",
+            "foto": "placeholder",
+            "trainerType": "Track coach",
+            "favorieteOnderdeel": "Shot put",
+            "trainerSinds": "2026",
+            "expertise": ""
+        }
+    ],
+    "OudTrainers": [
+        {
+            "naam": "Gijs Tops",
+            "foto": "Gijs",
+            "trainerType": "Track coach",
+            "favorieteOnderdeel": "High jump",
+            "trainerSinds": "2021",
+            "expertise": "As a junior I specifically trained in the high jump, and I now want to pass on that knowledge. During trainings I make sure we set the bar as high as possible with a healthy dose of jump squats and core exercises. See you soon!"
+        },
+        {
+            "naam": "Thom Kortenoever",
+            "foto": "placeholder",
+            "trainerType": "Track coach",
+            "favorieteOnderdeel": "The powerful feeling that comes with discus throwing is unmatched for me. That's why it's the event I focus on most.",
+            "trainerSinds": "2016",
+            "expertise": "Since September 2024 I have been one of Dodeka's coaches. Before that I was a youth coach at my home club AV Typhoon, where I coached with pleasure since 2016. During that period I developed my passion for the throwing events. Through my experience I've developed a sharp eye for technical areas for improvement, and I know how to help athletes lift their technique to the next level."
+        }
+    ]
+}

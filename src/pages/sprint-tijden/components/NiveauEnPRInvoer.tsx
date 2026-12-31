@@ -2,6 +2,7 @@ import { useState } from "react";
 import type { ExperienceLevel, PRDistance, PRValues, Gender } from "../../../functions/sprint-calculator";
 import { PRIMARY_DISTANCES, SECONDARY_DISTANCES, getTopLevelLabel } from "../../../functions/sprint-calculator";
 import GenderToggle from "./GenderToggle";
+import { useT, useLocale } from "$functions/i18n.ts";
 
 interface NiveauEnPRInvoerProps {
   selectedLevel: ExperienceLevel | null;
@@ -12,29 +13,65 @@ interface NiveauEnPRInvoerProps {
   onGenderChange: (gender: Gender) => void;
 }
 
-function getLevelLabels(gender: Gender): Record<ExperienceLevel, string> {
+const strings = {
+  nl: {
+    heading: "Niveau & PR Invoer",
+    selectLevel: "Selecteer je niveau",
+    orFillBefore: "Of vul ook nog je eigen PR's in ",
+    hint: "(tijden in seconden)",
+    primary: "Primaire afstanden",
+    secondary: "Secundaire afstanden",
+    secondPlaceholder: "sec",
+    tooltipTrigger: "ℹ Hoe worden tijden berekend?",
+    tooltipP1:
+      "Tussen twee bekende PR-afstanden worden tijden berekend via lineaire interpolatie. Voor afstanden buiten je PR-bereik wordt machtswet-extrapolatie gebruikt op basis van de Riegel-formule (T₂ = T₁ × (D₂/D₁)ᵏ) met een sprint-specifieke exponent.",
+    references: "Referenties:",
+    levels: {
+      beginner: "Verse Sprinter",
+      novice: "Enthousiast",
+      intermediate: "Groeiend Talent",
+      gevorderd: "Doorgewinterd",
+      elite: "Sprintkanon",
+      legende: "Legende",
+    } as Record<Exclude<ExperienceLevel, "bolt">, string>,
+  },
+  en: {
+    heading: "Level & PB entry",
+    selectLevel: "Select your level",
+    orFillBefore: "Or fill in your own PBs ",
+    hint: "(times in seconds)",
+    primary: "Primary distances",
+    secondary: "Secondary distances",
+    secondPlaceholder: "sec",
+    tooltipTrigger: "ℹ How are times calculated?",
+    tooltipP1:
+      "Between two known PB distances, times are calculated by linear interpolation. For distances outside your PB range, power-law extrapolation is used based on the Riegel formula (T₂ = T₁ × (D₂/D₁)ᵏ) with a sprint-specific exponent.",
+    references: "References:",
+    levels: {
+      beginner: "Fresh Sprinter",
+      novice: "Keen",
+      intermediate: "Rising Talent",
+      gevorderd: "Seasoned",
+      elite: "Sprint Cannon",
+      legende: "Legend",
+    } as Record<Exclude<ExperienceLevel, "bolt">, string>,
+  },
+};
+
+export function getLevelLabels(gender: Gender, locale: "nl" | "en"): Record<ExperienceLevel, string> {
   return {
-    beginner: "Verse Sprinter",
-    novice: "Enthousiast",
-    intermediate: "Groeiend Talent",
-    gevorderd: "Doorgewinterd",
-    elite: "Sprintkanon",
-    legende: "Legende",
+    ...strings[locale].levels,
     bolt: getTopLevelLabel(gender),
   };
 }
 
 const LEVELS: ExperienceLevel[] = ["beginner", "novice", "intermediate", "gevorderd", "elite", "legende"];
 
-const TOOLTIP_TEXT =
-  "Tijden worden berekend via lineaire interpolatie tussen bekende PR-afstanden en machtswet-extrapolatie (Riegel-formule) voor afstanden buiten bereik.";
-
 /** Validate: positive number, max 2 decimal places */
 function isValidPR(value: string): boolean {
   if (value === "") return true;
   const num = Number(value);
   if (isNaN(num) || num <= 0) return false;
-  // Max 2 decimal places
   const parts = value.split(".");
   if (parts.length === 2 && parts[1]!.length > 2) return false;
   return true;
@@ -44,10 +81,12 @@ function PRInput({
   distance,
   value,
   onChange,
+  placeholder,
 }: {
   distance: PRDistance;
   value: number | undefined;
   onChange: (distance: PRDistance, value: number | null) => void;
+  placeholder: string;
 }) {
   const handleChange = (e: React.ChangeEvent<HTMLInputElement>) => {
     const raw = e.target.value;
@@ -70,7 +109,7 @@ function PRInput({
         className="niveau-pr-invoer__pr-input"
         min={0}
         step="0.01"
-        placeholder="sec"
+        placeholder={placeholder}
         value={value ?? ""}
         onChange={handleChange}
       />
@@ -79,11 +118,12 @@ function PRInput({
 }
 
 function NiveauEnPRInvoer({ selectedLevel, prValues, onSelectLevel, onPRChange, gender, onGenderChange }: NiveauEnPRInvoerProps) {
+  const s = useT(strings);
+  const locale = useLocale();
   const [showTooltip, setShowTooltip] = useState(false);
-  const levelLabels = getLevelLabels(gender);
+  const levelLabels = getLevelLabels(gender, locale);
 
   const handleLevelClick = (level: ExperienceLevel) => {
-    // Clicking already-selected level clears it
     if (selectedLevel === level) {
       onSelectLevel(null);
     } else {
@@ -93,14 +133,12 @@ function NiveauEnPRInvoer({ selectedLevel, prValues, onSelectLevel, onPRChange, 
 
   return (
     <section className="niveau-pr-invoer">
-      <h2>Niveau &amp; PR Invoer</h2>
+      <h2>{s.heading}</h2>
 
-      {/* Gender toggle */}
       <GenderToggle gender={gender} onGenderChange={onGenderChange} />
 
-      {/* Experience level selection */}
       <div className="niveau-pr-invoer__levels">
-        <span className="niveau-pr-invoer__levels-label">Selecteer je niveau</span>
+        <span className="niveau-pr-invoer__levels-label">{s.selectLevel}</span>
         <div className="niveau-pr-invoer__levels-buttons">
           {LEVELS.map((level) => (
             <button
@@ -115,45 +153,39 @@ function NiveauEnPRInvoer({ selectedLevel, prValues, onSelectLevel, onPRChange, 
         </div>
       </div>
 
-      {/* PR input fields */}
       <div className="niveau-pr-invoer__pr-section">
-        <span className="niveau-pr-invoer__pr-section-label">Of vul ook nog je eigen PR's in <span className="niveau-pr-invoer__pr-hint">(tijden in seconden)</span></span>
+        <span className="niveau-pr-invoer__pr-section-label">{s.orFillBefore}<span className="niveau-pr-invoer__pr-hint">{s.hint}</span></span>
 
         <div className="niveau-pr-invoer__pr-group">
-          <span className="niveau-pr-invoer__pr-group-label">Primaire afstanden</span>
+          <span className="niveau-pr-invoer__pr-group-label">{s.primary}</span>
           <div className="niveau-pr-invoer__pr-fields">
             {PRIMARY_DISTANCES.map((d) => (
-              <PRInput key={d} distance={d} value={prValues[d]} onChange={onPRChange} />
+              <PRInput key={d} distance={d} value={prValues[d]} onChange={onPRChange} placeholder={s.secondPlaceholder} />
             ))}
           </div>
         </div>
 
         <div className="niveau-pr-invoer__pr-group">
-          <span className="niveau-pr-invoer__pr-group-label">Secundaire afstanden</span>
+          <span className="niveau-pr-invoer__pr-group-label">{s.secondary}</span>
           <div className="niveau-pr-invoer__pr-fields">
             {SECONDARY_DISTANCES.map((d) => (
-              <PRInput key={d} distance={d} value={prValues[d]} onChange={onPRChange} />
+              <PRInput key={d} distance={d} value={prValues[d]} onChange={onPRChange} placeholder={s.secondPlaceholder} />
             ))}
           </div>
         </div>
       </div>
 
-      {/* Algorithm tooltip — hover on desktop, click on mobile */}
       <div className="niveau-pr-invoer__tooltip-container">
         <button
           type="button"
           className="niveau-pr-invoer__tooltip-trigger"
           onClick={() => setShowTooltip((prev) => !prev)}
         >
-          ℹ Hoe worden tijden berekend?
+          {s.tooltipTrigger}
         </button>
         <div className={`niveau-pr-invoer__tooltip-popup${showTooltip ? " niveau-pr-invoer__tooltip-popup--open" : ""}`}>
-          <p>
-            Tussen twee bekende PR-afstanden worden tijden berekend via lineaire interpolatie.
-            Voor afstanden buiten je PR-bereik wordt machtswet-extrapolatie gebruikt op basis
-            van de Riegel-formule (T₂ = T₁ × (D₂/D₁)ᵏ) met een sprint-specifieke exponent.
-          </p>
-          <p><strong>Referenties:</strong></p>
+          <p>{s.tooltipP1}</p>
+          <p><strong>{s.references}</strong></p>
           <ul>
             <li>Riegel, P.S. (1981). &quot;Athletic Records and Human Endurance.&quot; <em>American Scientist</em>, 69(3), 285–290.</li>
             <li>Mills, C. (2009). &quot;Estimating Sprint Training Times: What is an Appropriate Target Time?&quot;</li>

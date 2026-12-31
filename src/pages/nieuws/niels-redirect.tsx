@@ -1,5 +1,7 @@
 import { Navigate } from "react-router";
+import { useLocale, withLocale } from "$functions/i18n.ts";
 
 export default function NielsRedirect() {
-  return <Navigate to="/nieuws" replace />;
+  const locale = useLocale();
+  return <Navigate to={withLocale("/nieuws", locale)} replace />;
 }

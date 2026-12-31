@@ -7,16 +7,27 @@ import TijdlijnGroep from "./components/TijdlijnGroep";
 import UpdateKaart from "./components/UpdateKaart";
 import CompacteKaart from "./components/CompacteKaart";
 import ReleaseMomentEntry from "./components/ReleaseMomentEntry";
+import { useT, useLocale } from "$functions/i18n.ts";
 import "./Update.scss";
 
-const MAANDEN = [
+const MAANDEN_NL = [
   "januari", "februari", "maart", "april", "mei", "juni",
   "juli", "augustus", "september", "oktober", "november", "december",
 ];
+const MAANDEN_EN = [
+  "January", "February", "March", "April", "May", "June",
+  "July", "August", "September", "October", "November", "December",
+];
 
-function getGroepLabel(datum: string): string {
+const updateStrings = {
+  nl: { title: "Website Updates", empty: "Geen updates gevonden", loadMore: "Laad meer" },
+  en: { title: "Website Updates", empty: "No updates found", loadMore: "Load more" },
+};
+
+function getGroepLabel(datum: string, locale: "nl" | "en"): string {
   const date = parseDatum(datum);
-  const maand = MAANDEN[date.getMonth()]!;
+  const months = locale === "en" ? MAANDEN_EN : MAANDEN_NL;
+  const maand = months[date.getMonth()]!;
   return maand.charAt(0).toUpperCase() + maand.slice(1) + " " + date.getFullYear();
 }
 
@@ -43,11 +54,11 @@ function filterItems(items: TijdlijnItem[], filter: string): TijdlijnItem[] {
   return result;
 }
 
-function groepeerPerMaand(items: TijdlijnItem[]): { label: string; items: TijdlijnItem[] }[] {
+function groepeerPerMaand(items: TijdlijnItem[], locale: "nl" | "en"): { label: string; items: TijdlijnItem[] }[] {
   const groepen: { label: string; items: TijdlijnItem[] }[] = [];
 
   for (const item of items) {
-    const label = getGroepLabel(getDatum(item));
+    const label = getGroepLabel(getDatum(item), locale);
     const laatste = groepen[groepen.length - 1];
     if (laatste && laatste.label === label) {
       laatste.items.push(item);
@@ -107,19 +118,21 @@ function Update() {
   const timelineItems = getTimelineItems();
   const [filter, setFilter] = useState<string>("alles");
   const [aantalZichtbaar, setAantalZichtbaar] = useState(10);
+  const s = useT(updateStrings);
+  const locale = useLocale();
 
   const gefilterd = filterItems(timelineItems, filter);
   const zichtbaar = gefilterd.slice(0, aantalZichtbaar);
-  const groepen = groepeerPerMaand(zichtbaar);
+  const groepen = groepeerPerMaand(zichtbaar, locale);
   const heeftMeer = aantalZichtbaar < gefilterd.length;
 
   return (
     <div className="update-pagina">
-      <PageTitle title="Website Updates" />
+      <PageTitle title={s.title} />
       <CategorieFilter actief={filter} onChange={(cat) => { setFilter(cat); setAantalZichtbaar(10); }} />
 
       {gefilterd.length === 0 ? (
-        <p className="update-pagina__leeg">Geen updates gevonden</p>
+        <p className="update-pagina__leeg">{s.empty}</p>
       ) : (
         <>
           {groepen.map((groep) => (
@@ -134,7 +147,7 @@ function Update() {
               className="update-pagina__laad-meer"
               onClick={() => setAantalZichtbaar((n) => n + 10)}
             >
-              Laad meer
+              {s.loadMore}
             </button>
           )}
         </>

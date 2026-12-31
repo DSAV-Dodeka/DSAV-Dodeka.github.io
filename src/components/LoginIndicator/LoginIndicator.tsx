@@ -1,5 +1,5 @@
 import { useState, useEffect } from "react";
-import { Link } from "react-router";
+import LocaleLink from "$components/LocaleLink";
 import { useSessionInfo } from "$functions/query.ts";
 import loginIcon from "$images/login/login.png";
 import ingelogdIcon from "$images/login/ingelogd.png";
@@ -37,18 +37,18 @@ const LoginIndicatorClient = () => {
   return (
     <div className="login-indicator-box">
       {!session && (
-        <Link to="/account/login" className="login-indicator-icon-link">
+        <LocaleLink to="/account/login" className="login-indicator-icon-link">
           <img src={loginIcon} alt="Login" className="login-indicator-icon" />
-        </Link>
+        </LocaleLink>
       )}
       {session && (
-        <Link to="/account/profile" className="login-indicator-icon-link">
+        <LocaleLink to="/account/profile" className="login-indicator-icon-link">
           <img
             src={ingelogdIcon}
             alt="Logged in"
             className="login-indicator-icon"
           />
-        </Link>
+        </LocaleLink>
       )}
     </div>
   );

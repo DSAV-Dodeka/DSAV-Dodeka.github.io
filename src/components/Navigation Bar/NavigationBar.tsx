@@ -1,31 +1,36 @@
 import { useEffect, useState } from "react";
-import { Link, useLocation } from "react-router";
+import { useLocation } from "react-router";
+import LocaleLink from "$components/LocaleLink";
 import Item from "./Item";
 import Dropdown from "./Dropdown";
 import MobileDropdown from "./MobileDropdown";
 import disableScroll from "disable-scroll";
-import wedstrijdText from "../../content/Wedstrijden.json";
+import wedstrijdTextNl from "../../content/Wedstrijden.json";
+import wedstrijdTextEn from "../../content/Wedstrijden.en.json";
 import { useSessionInfo } from "$functions/query.ts";
+import { stripLocale, useT, useContent, navStrings } from "$functions/i18n.ts";
 import "./NavigationBar.scss";
 import "./animation.css";
 import logo from "$images/logo.png";
 import dodeka from "$images/dodeka.png";
 import LoginIndicator from "../LoginIndicator/LoginIndicator";
+import LanguageSwitcher from "../LanguageSwitcher/LanguageSwitcher";
 
 // Client-only component that renders the Leden menu when the user is a member.
 // useSessionInfo (react-query) cannot run during SSR since QueryClientProvider
 // is only mounted on the client.
 function MemberDropdown() {
   const { data: session } = useSessionInfo();
+  const nav = useT(navStrings);
   const isMember = session?.user.permissions.includes("member") ?? false;
   if (!isMember) return null;
   return (
     <Dropdown
-      name="Leden"
+      name={nav.leden}
       path="/leden"
       items={[
-        { name: "Verjaardagen", path: "/verjaardagen" },
-        { name: "Hordes", path: "/hordes" },
+        { name: nav.verjaardagen, path: "/verjaardagen" },
+        { name: nav.hordes, path: "/hordes" },
       ]}
     />
   );
@@ -33,16 +38,17 @@ function MemberDropdown() {
 
 function MemberMobileDropdown({ onClick }: { onClick: () => void }) {
   const { data: session } = useSessionInfo();
+  const nav = useT(navStrings);
   const isMember = session?.user.permissions.includes("member") ?? false;
   if (!isMember) return null;
   return (
     <MobileDropdown
-      name="Leden"
+      name={nav.leden}
       path="/leden"
       items={[
-        { name: "Ledenpagina", path: "" },
-        { name: "Verjaardagen", path: "/verjaardagen" },
-        { name: "Hordes", path: "/hordes" },
+        { name: nav.ledenpagina, path: "" },
+        { name: nav.verjaardagen, path: "/verjaardagen" },
+        { name: nav.hordes, path: "/hordes" },
       ]}
       onClick={onClick}
     />
@@ -51,21 +57,22 @@ function MemberMobileDropdown({ onClick }: { onClick: () => void }) {
 
 function MobileNieuws({ onClick }: { onClick: () => void }) {
   const { data: session } = useSessionInfo();
+  const nav = useT(navStrings);
   const isMember = session?.user.permissions.includes("member") ?? false;
   if (isMember) {
     return (
       <MobileDropdown
-        name="Nieuws"
+        name={nav.nieuws}
         path="/nieuws"
         items={[
-          { name: "Nieuws", path: "" },
-          { name: "De Spike", path: "/spike" },
+          { name: nav.nieuwsItself, path: "" },
+          { name: nav.spike, path: "/spike" },
         ]}
         onClick={onClick}
       />
     );
   }
-  return <Item name="Nieuws" path="/nieuws" onClick={onClick} />;
+  return <Item name={nav.nieuws} path="/nieuws" onClick={onClick} />;
 }
 
 // useEffect to gate rendering: QueryClientProvider is absent during SSR/prerender,
@@ -79,7 +86,9 @@ function ClientOnly({ children }: { children: React.ReactNode }) {
 
 function NavigationBar() {
   const [active, setActive] = useState(false);
-  const location = useLocation().pathname;
+  const location = stripLocale(useLocation().pathname);
+  const nav = useT(navStrings);
+  const wedstrijdText = useContent(wedstrijdTextNl, wedstrijdTextEn);
 
   const toggleActive = () => {
     const next = !active;
@@ -99,14 +108,14 @@ function NavigationBar() {
   return (
     <div id="navBar">
       <nav id="navPc">
-        <Link to="/">
+        <LocaleLink to="/">
           <img
             id="navLogo"
             className={location === "/" ? "hidden" : ""}
             src={logo}
             alt=""
           />
-        </Link>
+        </LocaleLink>
         <img
           id="home_logo"
           className={location === "/" ? "" : "hidden"}
@@ -114,41 +123,41 @@ function NavigationBar() {
           alt=""
         />
         <div id="navItems">
-          <Item name="Home" path="/" />
-          {/* <Item name="OWee" path="/owee" /> */}
+          <Item name={nav.home} path="/" />
+          {/* <Item name={nav.owee} path="/owee" /> */}
           <Dropdown
-            name="Nieuws"
+            name={nav.nieuws}
             path="/nieuws"
-            items={[{ name: "De Spike", path: "/spike", protected: true }]}
+            items={[{ name: nav.spike, path: "/spike", protected: true }]}
           />
           <Dropdown
-            name="Vereniging"
+            name={nav.vereniging}
             path="/vereniging"
             items={[
-              { name: "Bestuur", path: "/bestuur" },
-              { name: "Commissies", path: "/commissies" },
-              { name: "Gezelligheid", path: "/gezelligheid" },
-              { name: "Eregalerij", path: "/eregalerij" },
-              { name: "Arnold", path: "/arnold" },
-              { name: "OLD", path: "/old" },
-              { name: "Reglementen", path: "/reglementen" },
+              { name: nav.bestuur, path: "/bestuur" },
+              { name: nav.commissies, path: "/commissies" },
+              { name: nav.gezelligheid, path: "/gezelligheid" },
+              { name: nav.eregalerij, path: "/eregalerij" },
+              { name: nav.arnold, path: "/arnold" },
+              { name: nav.old, path: "/old" },
+              { name: nav.reglementen, path: "/reglementen" },
             ]}
           />
           <Dropdown
-            name="Trainingen"
+            name={nav.trainingen}
             path="/trainingen"
             items={[
-              { name: "Trainers", path: "/trainers" },
-              { name: "Trainers gezocht", path: "/gezocht" },
-              { name: "Sprint", path: "/sprint_tijden" },
+              { name: nav.trainers, path: "/trainers" },
+              { name: nav.trainersGezocht, path: "/gezocht" },
+              { name: nav.sprint, path: "/sprint_tijden" },
             ]}
           />
           <Dropdown
-            name="Wedstrijden"
+            name={nav.wedstrijden}
             path="/wedstrijden"
             items={[
-              { name: "Hoogtepunten", path: "/hoogtepunten" },
-              { name: "Records", path: "/records" },
+              { name: nav.hoogtepunten, path: "/hoogtepunten" },
+              { name: nav.records, path: "/records" },
             ].concat(
               wedstrijdText.wedstrijden
                 .filter((wedstrijd) => wedstrijd.path !== "")
@@ -158,20 +167,21 @@ function NavigationBar() {
                 })),
             )}
           />
-          <Item name="Word lid!" path="/word_lid" />
+          <Item name={nav.wordLid} path="/word_lid" />
           <Dropdown
-            name="Contact"
+            name={nav.contact}
             path="/contact"
             items={[
-              { name: "Samenwerking", path: "/sponsors" },
-              { name: "VCP", path: "/vcp" },
-              { name: "Donateurs", path: "/donateurs" },
+              { name: nav.samenwerking, path: "/sponsors" },
+              { name: nav.vcp, path: "/vcp" },
+              { name: nav.donateurs, path: "/donateurs" },
             ]}
           />
           <ClientOnly>
             <MemberDropdown />
           </ClientOnly>
         </div>
+        <LanguageSwitcher />
         <LoginIndicator />
       </nav>
       <nav id="navMobile">
@@ -193,49 +203,50 @@ function NavigationBar() {
           </div>
           <img id="navMobileLogo" src={dodeka} alt="" />
           <div className="mobileLogin">
+            <LanguageSwitcher />
             <LoginIndicator />
           </div>
         </div>
         <div id="navMobileContainer" className={active ? "" : " inactive"}>
           <div className={active ? "" : "inactive"}>
-            <Item name="Home" path="/" onClick={closeMenu} />
-            {/* <Item name="OWee" path="/owee" onClick={closeMenu} /> */}
+            <Item name={nav.home} path="/" onClick={closeMenu} />
+            {/* <Item name={nav.owee} path="/owee" onClick={closeMenu} /> */}
             <ClientOnly>
               <MobileNieuws onClick={closeMenu} />
             </ClientOnly>
             <MobileDropdown
-              name="Vereniging"
+              name={nav.vereniging}
               path="/vereniging"
               items={[
-                { name: "Informatie", path: "" },
-                { name: "Bestuur", path: "/bestuur" },
-                { name: "Commissies", path: "/commissies" },
-                { name: "Gezelligheid", path: "/gezelligheid" },
-                { name: "Eregalerij", path: "/eregalerij" },
-                { name: "Arnold", path: "/arnold" },
-                { name: "OLD", path: "/old" },
-                { name: "Reglementen", path: "/reglementen" },
+                { name: nav.verenigingInfo, path: "" },
+                { name: nav.bestuur, path: "/bestuur" },
+                { name: nav.commissies, path: "/commissies" },
+                { name: nav.gezelligheid, path: "/gezelligheid" },
+                { name: nav.eregalerij, path: "/eregalerij" },
+                { name: nav.arnold, path: "/arnold" },
+                { name: nav.old, path: "/old" },
+                { name: nav.reglementen, path: "/reglementen" },
               ]}
               onClick={closeMenu}
             />
             <MobileDropdown
-              name="Trainingen"
+              name={nav.trainingen}
               path="/trainingen"
               items={[
-                { name: "Trainingen", path: "" },
-                { name: "Trainers", path: "/trainers" },
-                { name: "Trainers gezocht", path: "/gezocht" },
-                { name: "Sprint", path: "/sprint_tijden" },
+                { name: nav.trainingenItself, path: "" },
+                { name: nav.trainers, path: "/trainers" },
+                { name: nav.trainersGezocht, path: "/gezocht" },
+                { name: nav.sprint, path: "/sprint_tijden" },
               ]}
               onClick={closeMenu}
             />
             <MobileDropdown
-              name="Wedstrijden"
+              name={nav.wedstrijden}
               path="/wedstrijden"
               items={[
-                { name: "Eigen wedstrijden", path: "" },
-                { name: "Hoogtepunten", path: "/hoogtepunten" },
-                { name: "Records", path: "/records" },
+                { name: nav.eigenWedstrijden, path: "" },
+                { name: nav.hoogtepunten, path: "/hoogtepunten" },
+                { name: nav.records, path: "/records" },
               ].concat(
                 wedstrijdText.wedstrijden
                   .filter((wedstrijd) => wedstrijd.path !== "")
@@ -247,18 +258,18 @@ function NavigationBar() {
               onClick={closeMenu}
             />
             <Item
-              name="Word lid!"
+              name={nav.wordLid}
               path="/word_lid"
               onClick={closeMenu}
             />
             <MobileDropdown
-              name="Contact"
+              name={nav.contact}
               path="/contact"
               items={[
-                { name: "Contactinformatie", path: "" },
-                { name: "Samenwerking", path: "/sponsors" },
-                { name: "VCP", path: "/vcp" },
-                { name: "Donateurs", path: "/donateurs" },
+                { name: nav.contactinfo, path: "" },
+                { name: nav.samenwerking, path: "/sponsors" },
+                { name: nav.vcp, path: "/vcp" },
+                { name: nav.donateurs, path: "/donateurs" },
               ]}
               onClick={closeMenu}
             />
